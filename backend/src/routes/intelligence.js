@@ -162,7 +162,7 @@ async function generateAINarrative(intel) {
     return { available: false, narrative: null };
   }
 
-  const prompt = `You are Civi AI, an inventory decision support assistant for S2R2 Technologies, Pune — an IoT product manufacturer. Analyze the following inventory intelligence data and generate a concise, actionable executive summary.
+  const prompt = `You are Civi AI, an inventory decision support assistant for National Heavy Engineering Cooperative Limited, Talegaon Dabhade, Pune — a heavy engineering and industrial machinery manufacturer. Analyze the following inventory intelligence data and generate a concise, actionable executive summary.
 
 INVENTORY INTELLIGENCE DATA:
 - Total raw materials: ${intel.rawMaterials.length}
@@ -194,7 +194,7 @@ Generate a structured response with these exact sections:
 5. **Risk Assessment** (velocity-based risks over next 30 days)
 6. **Strategic Recommendation** (1 paragraph — longer-term inventory strategy)
 
-Keep the tone professional, direct, and actionable. Use ₹ for currency. Mention S2R2 Technologies where appropriate.`;
+Keep the tone professional, direct, and actionable. Use ₹ for currency. Mention National Heavy Engineering Cooperative Limited (NHEC) where appropriate.`;
 
   try {
     const completion = await groq.chat.completions.create({

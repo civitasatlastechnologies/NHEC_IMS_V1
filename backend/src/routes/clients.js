@@ -159,7 +159,7 @@ router.get("/export/pdf", requireAuth, async (req, res, next) => {
     doc.pipe(res);
 
     // ── Title ──────────────────────────────────────────────────
-    doc.fontSize(18).font("Helvetica-Bold").text("S2R2 — Client List", { align: "center" });
+    doc.fontSize(18).font("Helvetica-Bold").text("NHEC — Client Register", { align: "center" });
     doc.fontSize(9).font("Helvetica").fillColor("#666")
       .text(`Generated: ${fmtTs(new Date())}  |  By: ${req.user.username}`, { align: "center" });
     doc.moveDown(1.2);
@@ -182,7 +182,7 @@ router.get("/export/pdf", requireAuth, async (req, res, next) => {
 
     // Header row
     let x = startX;
-    doc.rect(startX, doc.y, totalW, ROW_H).fill("#2563eb");
+    doc.rect(startX, doc.y, totalW, ROW_H).fill("#6d28d9");
     doc.fontSize(6.5).font("Helvetica-Bold");
     cols.forEach(col => {
       doc.fillColor("#fff").text(col.label, x + 4, doc.y - ROW_H + 4, {

@@ -108,7 +108,7 @@ async function start() {
     await runIntegrityCheck(prisma);
 
     app.listen(PORT, () =>
-      console.log(`🚀 S2R2 API running on http://localhost:${PORT}`)
+      console.log(`🚀 NHEC IMS API running on http://localhost:${PORT}`)
     );
   } catch (err) {
     console.error("Failed to start server:", err);

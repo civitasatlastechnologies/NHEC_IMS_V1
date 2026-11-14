@@ -128,7 +128,7 @@ router.get("/export/pdf", requireAuth, async (req, res, next) => {
     const totalW = cols.reduce((s, c) => s + c.w, 0);
 
     doc.fontSize(16).font("Helvetica-Bold")
-       .text("S2R2 — Finished Products", { align: "center" });
+       .text("NHEC — Finished Products Register", { align: "center" });
     doc.fontSize(9).font("Helvetica").fillColor("#666")
        .text(`Generated: ${fmtTs(new Date())}  |  By: ${req.user.username}`, { align: "center" });
     doc.moveDown(1.2);

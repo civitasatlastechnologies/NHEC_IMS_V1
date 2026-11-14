@@ -49,14 +49,14 @@ function buildPdf(PDFDocument, items, generatedBy) {
   const totalW = cols.reduce((s, c) => s + c.w, 0);
 
   doc.fontSize(16).font("Helvetica-Bold")
-     .text("S2R2 — Raw Materials", { align: "center" });
+     .text("NHEC — Raw Materials Register", { align: "center" });
   doc.fontSize(9).font("Helvetica").fillColor("#666")
      .text(`Generated: ${fmtTs(new Date())}  |  By: ${generatedBy}`, { align: "center" });
   doc.moveDown(1.2);
 
   // Header row
   let x = startX;
-  doc.rect(startX, doc.y, totalW, ROW_H).fill("#1d4ed8");
+  doc.rect(startX, doc.y, totalW, ROW_H).fill("#4c1d95");
   doc.fontSize(6.5).font("Helvetica-Bold");
   cols.forEach(col => {
     doc.fillColor("#fff").text(col.label, x + 3, doc.y - ROW_H + 5, { width: col.w - 6, lineBreak: false });
