@@ -81,7 +81,7 @@ const Header = memo(function Header({
       <header
         className="rounded-2xl shadow-lg relative"
         style={{
-          background: "linear-gradient(90deg, #1e40af 0%, #0369a1 60%, #0891b2 100%)",
+          background: "linear-gradient(90deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%)",
           backdropFilter: "blur(12px)",
         }}
       >
@@ -107,15 +107,15 @@ const Header = memo(function Header({
                 }`} />
               </div>
             </button>
-            <div className="brand-logo" role="img" aria-label="S2R2 Logo" />
+            <div className="brand-logo" role="img" aria-label="NHECL Logo" />
           </div>
 
           {/* ── Centre: title ────────────────────────────── */}
           <div className="flex-1 min-w-0 text-center">
             <h1 className="text-white font-bold truncate text-sm md:text-base leading-tight tracking-tight">
-              Inventory Management System
+              National Heavy Engineering Coop Ltd
             </h1>
-            <p className="text-white/55 text-[11px] hidden md:block">S2R2 Technologies</p>
+            <p className="text-white/55 text-[11px] hidden md:block">Inventory Management System · Talegaon Dabhade</p>
           </div>
 
           {/* ── Right: theme + bell + user ───────────────── */}
@@ -196,7 +196,7 @@ const Header = memo(function Header({
                       {role && (
                         <span className="inline-block mt-1 text-[10px] font-semibold uppercase
                                          tracking-wider px-2 py-0.5 rounded-full
-                                         bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400">
+                                         bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400">
                           {role}
                         </span>
                       )}
