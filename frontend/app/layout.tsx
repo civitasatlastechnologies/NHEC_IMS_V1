@@ -4,8 +4,8 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title:       "S2R2 Inventory Management",
-  description: "IoT & Inventory Management Dashboard — S2R2 Technologies",
+  title:       "National Heavy Engineering IMS",
+  description: "Inventory Management System — National Heavy Engineering Cooperative Limited, Talegaon Dabhade, Pune",
   icons: {
     icon:     [{ url: "/favicon-circle.png", type: "image/png" }],
     apple:    [{ url: "/favicon-circle.png", type: "image/png" }],

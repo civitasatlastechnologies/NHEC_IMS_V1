@@ -1,7 +1,7 @@
 {
-  "name": "s2r2-inventory-api",
+  "name": "nhec-ims-backend",
   "version": "1.0.0",
-  "description": "S2R2 Inventory Management — Express + Prisma + PostgreSQL API",
+  "description": "NHEC IMS — National Heavy Engineering Cooperative Limited Backend",
   "main": "server.js",
   "engines": {
     "node": ">=18.0.0"

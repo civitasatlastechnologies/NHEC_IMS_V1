@@ -16,13 +16,13 @@ import { KeyRound, Eye, EyeOff, CheckCircle2, Mail, ShieldAlert } from "lucide-r
 // ── Protected ownership constants (DO NOT MODIFY) ────────────
 const BRAND_NAME    = "S2R2 Inventory Management System";
 const BRAND_OWNER   = "Civitas Atlas Technologies Pvt. Ltd.";
-const BRAND_CITY    = "Pune, India";
+const BRAND_CITY    = "Talegaon Dabhade, Pune, Maharashtra";
 const BRAND_EMAIL   = "civitasatlasco@gmail.com";
-const BRAND_VERSION = "Version 1.0";
+const BRAND_VERSION = "Version 1.0 — NHEC IMS";
 
 // Structural integrity check — precomputed length of joined constants.
 // If any constant above is changed this will mismatch and the lock triggers.
-const BRAND_CHECK_EXPECTED = 106; // do not change
+const BRAND_CHECK_EXPECTED = 130; // do not change
 
 // Builder override key — allows Civitas Atlas team to bypass lock
 // and restore the footer without losing access to the app.
@@ -78,7 +78,7 @@ export default function Footer() {
   if (tampered && !bypassed) {
     return (
       <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6"
-        style={{ background: "linear-gradient(135deg, #1e3a5f 0%, #1e40af 50%, #1d4ed8 100%)" }}
+        style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #3b0764 50%, #4c1d95 100%)" }}
       >
         {/* Blobs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
@@ -169,7 +169,7 @@ export default function Footer() {
                   className="w-full flex items-center justify-center gap-2 py-3 px-6
                              rounded-xl font-bold text-sm text-white transition-all
                              active:scale-[0.98] shadow-lg shadow-blue-500/30"
-                  style={{ background: "linear-gradient(90deg, #2563eb, #0ea5e9)" }}
+                  style={{ background: "linear-gradient(90deg, #6d28d9, #7c3aed)" }}
                 >
                   <KeyRound size={15} />
                   Unlock for Maintenance
@@ -222,8 +222,8 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/s2r2-logo.png"
-            alt="S2R2 Technologies"
+            src="/nhecl-logo.svg"
+            alt="NHEC Logo"
             className="h-7 w-auto object-contain"
           />
           <div className="leading-tight">
@@ -231,7 +231,7 @@ export default function Footer() {
               {BRAND_NAME}
             </p>
             <p className="text-[11px] text-gray-500 dark:text-gray-400">
-              IoT &amp; Inventory Platform &nbsp;·&nbsp; {BRAND_VERSION}
+              Heavy Engineering IMS &nbsp;·&nbsp; {BRAND_VERSION}
             </p>
           </div>
         </div>
@@ -246,7 +246,7 @@ export default function Footer() {
           <p className="text-[11px] text-gray-400 dark:text-gray-500 font-medium uppercase tracking-widest">
             Software by
           </p>
-          <p className="text-xs font-bold text-blue-600 dark:text-blue-400">
+          <p className="text-xs font-bold text-purple-600 dark:text-purple-400">
             {BRAND_OWNER}
           </p>
           <p className="text-[11px] text-gray-400 dark:text-gray-500">

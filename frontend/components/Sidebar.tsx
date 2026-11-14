@@ -96,7 +96,7 @@ function Sidebar({ open, collapsed, onClose }: SidebarProps) {
         {/* Bottom version tag */}
         <div className="sidebar-title absolute bottom-4 left-0 right-0 px-4 transition-opacity duration-300">
           <p className="text-[10px] text-gray-400 dark:text-gray-600 text-center truncate">
-            S2R2 IMS v1.0
+            NHEC IMS v1.0
           </p>
         </div>
       </aside>
@@ -133,7 +133,7 @@ const NavItem = memo(function NavItem({ item, pathname, onClose, collapsed }: {
           <Icon
             size={18}
             className={`nav-icon shrink-0 mr-2.5 ${
-              active ? "text-blue-600 dark:text-blue-400" : ""
+              active ? "text-purple-600 dark:text-purple-400" : ""
             }`}
           />
         )}

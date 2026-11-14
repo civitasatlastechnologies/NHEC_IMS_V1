@@ -46,14 +46,14 @@ function LoginForm() {
 
   return (
     <main className="min-h-screen flex items-center justify-center p-4"
-      style={{ background: "linear-gradient(135deg, #1e40af 0%, #0ea5e9 50%, #06b6d4 100%)" }}
+      style={{ background: "linear-gradient(135deg, #3b0764 0%, #6d28d9 50%, #7c3aed 100%)" }}
     >
       {/* Decorative blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
         <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #60a5fa, transparent)" }} />
+          style={{ background: "radial-gradient(circle, #a78bfa, transparent)" }} />
         <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #22d3ee, transparent)" }} />
+          style={{ background: "radial-gradient(circle, #c4b5fd, transparent)" }} />
       </div>
 
       <div className="relative w-full max-w-sm">
@@ -62,17 +62,17 @@ function LoginForm() {
 
           {/* Logo + branding */}
           <div className="flex flex-col items-center gap-3 pb-2">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-4 ring-blue-100 dark:ring-blue-900">
+            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-4 ring-purple-100 dark:ring-purple-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/s2r2-logo.png"
-                alt="S2R2 Technologies"
+                src="/nhecl-logo.svg"
+                alt="NHEC"
                 className="w-full h-full object-contain bg-white p-1"
               />
             </div>
             <div className="text-center">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
-                S2R2 Inventory
+                NHEC IMS
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
                 Sign in to your workspace
@@ -155,8 +155,8 @@ function LoginForm() {
               className="w-full mt-2 flex items-center justify-center gap-2 py-3 px-6
                          rounded-xl font-bold text-sm text-white transition-all
                          disabled:opacity-60 disabled:cursor-not-allowed
-                         active:scale-[0.98] shadow-lg shadow-blue-500/30"
-              style={{ background: loading ? "#93c5fd" : "linear-gradient(90deg, #2563eb, #0ea5e9)" }}
+                         active:scale-[0.98] shadow-lg shadow-purple-500/30"
+              style={{ background: loading ? "#c4b5fd" : "linear-gradient(90deg, #6d28d9, #7c3aed)" }}
             >
               {loading ? (
                 <>
