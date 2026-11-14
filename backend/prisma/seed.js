@@ -11,7 +11,7 @@ const bcrypt           = require("bcryptjs");
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Seeding S2R2 database …\n");
+  console.log("🌱 Seeding NHEC IMS database …\n");
 
   // ════════════════════════════════════════════════════════════
   // 1. USERS
@@ -39,25 +39,22 @@ async function main() {
   }
 
   // ════════════════════════════════════════════════════════════
-  // 2. CORE RAW MATERIALS
-  //    6 general materials used across the facility.
-  //    Upsert by name — quantities only set on create, never
-  //    overwritten so live stock isn't reset on re-seed.
+  // 2. CORE RAW MATERIALS — NHEC heavy engineering materials
+  //    Upsert by name — quantities only set on create.
   // ════════════════════════════════════════════════════════════
   const coreMaterials = [
-    { name: "PLC Controller",     category: "Electronics", description: "Programmable Logic Controller",           quantity: 48,  unit: "pcs", supplier: "Siemens",       location: "Warehouse A", minStock: 10, price: 15000 },
-    { name: "RFID Antenna",       category: "Sensors",     description: "Radio Frequency Identification antenna",  quantity: 12,  unit: "pcs", supplier: "Honeywell",     location: "Warehouse A", minStock: 15, price: 2500  },
-    { name: "ESP32 Module",       category: "Electronics", description: "WiFi and Bluetooth microcontroller",      quantity: 87,  unit: "pcs", supplier: "Espressif",     location: "Warehouse B", minStock: 20, price: 450   },
-    { name: "Power Supply 24V",   category: "Electronics", description: "24V DC power supply with regulation",     quantity: 5,   unit: "pcs", supplier: "Mean Well",     location: "Production",  minStock: 8,  price: 3200  },
-    { name: "Temperature Sensor", category: "Sensors",     description: "Digital temperature sensor I2C",         quantity: 156, unit: "pcs", supplier: "Adafruit",      location: "Warehouse A", minStock: 30, price: 180   },
-    { name: "LED Strip RGB",      category: "Electronics", description: "RGB LED strip for lighting applications", quantity: 34,  unit: "m",   supplier: "Philips",       location: "Warehouse B", minStock: 20, price: 850   },
+    { name: "MS Plate IS 2062 E250 10mm",  category: "Structural Steel",       description: "IS 2062 Grade E250, 10mm thick mild steel plate",        quantity: 5000, unit: "KG",  supplier: "SAIL",                location: "Raw Material Store",   minStock: 500,  price: 62    },
+    { name: "SS Sheet SS304 2mm",          category: "Stainless Steel",         description: "SS304, 2mm thick, food grade stainless steel sheet",     quantity: 800,  unit: "KG",  supplier: "JSW Steel",           location: "Raw Material Store",   minStock: 100,  price: 285   },
+    { name: "MS Round Bar 40mm",           category: "Structural Steel",       description: "40mm diameter mild steel round bar",                     quantity: 1200, unit: "KG",  supplier: "SAIL",                location: "Raw Material Store",   minStock: 200,  price: 68    },
+    { name: "Welding Electrode E7018 3.15mm", category: "Welding Consumables", description: "E7018 low hydrogen electrode 3.15mm",                   quantity: 500,  unit: "KG",  supplier: "D&H Welding",         location: "Consumables Store",    minStock: 50,   price: 220   },
+    { name: "Bearing 6205-2RS",            category: "Mechanical Components",  description: "Deep groove ball bearing 6205-2RS",                      quantity: 48,   unit: "PCS", supplier: "SKF India",           location: "Mechanical Store",     minStock: 10,   price: 380   },
+    { name: "Industrial Motor 5HP 3Phase", category: "Electrical",             description: "5HP 3-phase induction motor 1440RPM",                    quantity: 6,    unit: "PCS", supplier: "Kirloskar Electric",  location: "Electrical Store",     minStock: 2,    price: 18500 },
   ];
 
   for (const rm of coreMaterials) {
     const { quantity, ...meta } = rm;
     await prisma.rawMaterial.upsert({
       where:  { name: rm.name },
-      // on update: refresh metadata but DO NOT reset live stock quantity
       update: { ...meta },
       create: { ...meta, quantity },
     });
@@ -65,34 +62,22 @@ async function main() {
   console.log(`\n  ✓ ${coreMaterials.length} core raw materials`);
 
   // ════════════════════════════════════════════════════════════
-  // 3. BOM RAW MATERIALS
-  //    18 specific components used in finished product BOMs.
+  // 3. BOM RAW MATERIALS — specific materials for NHEC BOMs
   //    Same upsert strategy — quantity only set on first create.
   // ════════════════════════════════════════════════════════════
   const bomMaterials = [
-    // ── Iotzee components ─────────────────────────────────────
-    { name: "PCB Board",           category: "Electronics", description: "Custom S2R2 4-layer PCB for Iotzee",           quantity: 200, unit: "pcs", supplier: "PCBWay",             location: "Warehouse A", minStock: 30, price: 550  },
-    { name: "Microcontroller",     category: "Electronics", description: "STM32 ARM Cortex microcontroller",             quantity: 500, unit: "pcs", supplier: "Texas Instruments",  location: "Warehouse A", minStock: 50, price: 150  },
-    { name: "LoRa Radio Module",   category: "Wireless",    description: "LoRa SX1276 long-range radio module",          quantity: 150, unit: "pcs", supplier: "Semtech",            location: "Warehouse A", minStock: 20, price: 750  },
-    { name: "Li-Po Battery",       category: "Power",       description: "3.7V 2000mAh lithium polymer battery",         quantity: 180, unit: "pcs", supplier: "Amara Raja",         location: "Warehouse A", minStock: 25, price: 280  },
-    { name: "Antenna 868MHz",      category: "Wireless",    description: "External 868MHz helical antenna SMA",          quantity: 160, unit: "pcs", supplier: "Taoglas",            location: "Warehouse A", minStock: 20, price: 120  },
-    { name: "Plastic Casing",      category: "Packaging",   description: "ABS plastic enclosure casing",                 quantity: 400, unit: "pcs", supplier: "PolyPack India",     location: "Warehouse B", minStock: 40, price: 200  },
-    // ── Display unit components ───────────────────────────────
-    { name: "LCD Display Panel",   category: "Electronics", description: "7-inch TFT LCD touch panel",                   quantity: 80,  unit: "pcs", supplier: "Innolux",            location: "Warehouse A", minStock: 15, price: 1800 },
-    { name: "Display Driver Board",category: "Electronics", description: "HDMI / LVDS display driver PCB",               quantity: 90,  unit: "pcs", supplier: "S2R2 Production",    location: "Warehouse A", minStock: 15, price: 600  },
-    { name: "Display Bezel",       category: "Mechanical",  description: "Aluminium bezel frame for display",            quantity: 80,  unit: "pcs", supplier: "MetalWorks Pune",    location: "Warehouse B", minStock: 15, price: 320  },
-    { name: "Connecting Cable",    category: "Electrical",  description: "Flat ribbon data cable 30-pin",                quantity: 200, unit: "pcs", supplier: "Molex",              location: "Warehouse B", minStock: 30, price: 80   },
-    // ── Display Stand components ──────────────────────────────
-    { name: "Steel Base Plate",    category: "Mechanical",  description: "Heavy-duty steel base plate 200×200mm",        quantity: 60,  unit: "pcs", supplier: "MetalWorks Pune",    location: "Warehouse B", minStock: 10, price: 450  },
-    { name: "Mounting Bracket",    category: "Mechanical",  description: "Adjustable tilt mounting arm bracket",         quantity: 70,  unit: "pcs", supplier: "MetalWorks Pune",    location: "Warehouse B", minStock: 10, price: 280  },
-    { name: "Fastener Set",        category: "Hardware",    description: "M4/M6 bolt & nut assortment pack",             quantity: 500, unit: "set", supplier: "Tata Steel",         location: "Warehouse B", minStock: 50, price: 45   },
-    // ── Hold-on Hold Kit components ───────────────────────────
-    { name: "Hold Clamp Assembly", category: "Mechanical",  description: "Heavy-duty pipe hold clamp — stainless steel", quantity: 150, unit: "pcs", supplier: "Graco India",        location: "Warehouse A", minStock: 20, price: 380  },
-    { name: "Rubber Gasket",       category: "Sealing",     description: "EPDM rubber sealing gasket 25mm",              quantity: 300, unit: "pcs", supplier: "Phoenix Rubber",     location: "Warehouse A", minStock: 30, price: 55   },
-    { name: "Hex Bolt M8",         category: "Hardware",    description: "Stainless steel M8×50mm hex bolt",             quantity: 600, unit: "pcs", supplier: "Tata Steel",         location: "Warehouse B", minStock: 60, price: 18   },
-    // ── Shared across multiple products ───────────────────────
-    { name: "Sensor Module",       category: "Sensors",     description: "Multi-function sensor (temp/humidity/motion)",  quantity: 300, unit: "pcs", supplier: "Bosch",              location: "Warehouse A", minStock: 30, price: 450  },
-    { name: "Instruction Card",    category: "Packaging",   description: "Printed instruction card — laminated A5",      quantity: 500, unit: "pcs", supplier: "PrintHouse Pune",    location: "Warehouse B", minStock: 50, price: 12   },
+    { name: "MS Structural Channel ISMC150", category: "Structural Steel",     description: "ISMC 150 mild steel channel",                             quantity: 2000, unit: "KG",  supplier: "SAIL",                location: "Raw Material Store",   minStock: 300, price: 65   },
+    { name: "MS Angle ISA 65x65x6",         category: "Structural Steel",     description: "ISA 65x65x6mm equal angle mild steel",                   quantity: 1500, unit: "KG",  supplier: "SAIL",                location: "Raw Material Store",   minStock: 200, price: 63   },
+    { name: "Conveyor Belt 500mm",           category: "Mechanical Components",description: "500mm wide rubber conveyor belt",                         quantity: 60,   unit: "MTR", supplier: "Fenner India",         location: "Mechanical Store",     minStock: 10,  price: 1200 },
+    { name: "Gear Motor 1.5kW",             category: "Electrical",           description: "1.5kW helical gear motor 25RPM",                          quantity: 8,    unit: "PCS", supplier: "Elecon Engineering",  location: "Electrical Store",     minStock: 2,   price: 22000},
+    { name: "MIG Welding Wire 1.2mm",        category: "Welding Consumables",  description: "ER70S-6 MIG wire 1.2mm 15kg spool",                      quantity: 120,  unit: "KG",  supplier: "D&H Welding",         location: "Consumables Store",    minStock: 20,  price: 195  },
+    { name: "Argon Gas Cylinder",            category: "Welding Consumables",  description: "99.99% pure argon 47L cylinder",                          quantity: 15,   unit: "CYL", supplier: "Linde India",          location: "Consumables Store",    minStock: 3,   price: 1800 },
+    { name: "Industrial Paint Epoxy",        category: "Surface Finishing",    description: "2-component epoxy paint industrial grey",                 quantity: 200,  unit: "LTR", supplier: "Berger Paints",       location: "Consumables Store",    minStock: 30,  price: 420  },
+    { name: "Fastener Set M16x50",           category: "Hardware",             description: "M16x50mm hex bolt nut washer set",                        quantity: 2000, unit: "SET", supplier: "Sundram Fasteners",   location: "Hardware Store",       minStock: 200, price: 35   },
+    { name: "Drive Pulley 500mm",            category: "Mechanical Components",description: "500mm dia lagged drive pulley for conveyor",              quantity: 6,    unit: "PCS", supplier: "Rexnord India",       location: "Mechanical Store",     minStock: 2,   price: 8500 },
+    { name: "SS316L Plate 3mm",              category: "Stainless Steel",      description: "SS316L corrosion resistant plate 3mm",                    quantity: 400,  unit: "KG",  supplier: "JSW Steel",           location: "Raw Material Store",   minStock: 50,  price: 320  },
+    { name: "Temperature Sensor PT100",      category: "Instrumentation",      description: "PT100 RTD temperature sensor 0-200C",                     quantity: 20,   unit: "PCS", supplier: "Endress+Hauser",      location: "Instrument Store",     minStock: 4,   price: 2800 },
+    { name: "Sanitary Valve 2inch",          category: "Dairy Components",     description: "SS316 2-inch sanitary butterfly valve",                   quantity: 24,   unit: "PCS", supplier: "Alfa Laval India",    location: "Mechanical Store",     minStock: 4,   price: 4200 },
   ];
 
   for (const rm of bomMaterials) {
@@ -106,41 +91,39 @@ async function main() {
   console.log(`  ✓ ${bomMaterials.length} BOM raw materials`);
 
   // ════════════════════════════════════════════════════════════
-  // 4. FINISHED PRODUCTS
-  //    Upsert by name — qty only set on first create.
+  // 4. FINISHED PRODUCTS — NHEC heavy engineering machinery
   // ════════════════════════════════════════════════════════════
   const finishedProducts = [
-    { name: "Iotzee",              qty: 16, unit: "Box",      category: "Finished Products", location: "Warehouse A", supplier: "S2R2 Production", minStock: 5,  price: 4500,  status: "ACTIVE" },
-    { name: "Display",             qty: 10, unit: "Box",      category: "Finished Products", location: "Warehouse A", supplier: "S2R2 Production", minStock: 8,  price: 2200,  status: "ACTIVE" },
-    { name: "Display Stand",       qty: 9,  unit: "Box",      category: "Finished Products", location: "Warehouse B", supplier: "S2R2 Production", minStock: 10, price: 1800,  status: "ACTIVE" },
-    { name: "Hold-on Hold Kit",    qty: 20, unit: "Complete", category: "Kits",              location: "Warehouse B", supplier: "S2R2 Production", minStock: 6,  price: 3200,  status: "ACTIVE" },
-    { name: "IoT Tracking Device", qty: 0,  unit: "pcs",      category: "IoT Devices",       location: "Warehouse A", supplier: "S2R2 Production", minStock: 10, price: 2500,  status: "ACTIVE" },
+    { name: "Sugar Storage Silo 50MT",       qty: 0, unit: "UNIT", category: "Sugar Machinery",  minStock: 1, price: 850000, status: "ACTIVE" },
+    { name: "Belt Conveyor Assembly 10m",    qty: 0, unit: "UNIT", category: "Sugar Machinery",  minStock: 1, price: 320000, status: "ACTIVE" },
+    { name: "Milk Storage Tank 5000L",       qty: 0, unit: "UNIT", category: "Dairy Machinery",  minStock: 1, price: 480000, status: "ACTIVE" },
+    { name: "Sugar Elevator Assembly",       qty: 0, unit: "UNIT", category: "Sugar Machinery",  minStock: 1, price: 280000, status: "ACTIVE" },
+    { name: "Industrial Structural Frame",   qty: 2, unit: "UNIT", category: "Fabrication",      minStock: 1, price: 95000,  status: "ACTIVE" },
   ];
 
   for (const fp of finishedProducts) {
     const { qty, ...meta } = fp;
     await prisma.finishedProduct.upsert({
       where:  { name: fp.name },
-      update: { ...meta },          // never reset live qty on re-seed
+      update: { ...meta },
       create: { ...meta, qty },
     });
-    console.log(`  ✓ finished product: ${fp.name}`);
   }
+  console.log(`  ✓ ${finishedProducts.length} finished products`);
 
   // ════════════════════════════════════════════════════════════
-  // 5. CLIENTS
-  //    Upsert by email — metadata updated if already exists.
+  // 5. CLIENTS — NHEC sugar/dairy/heavy engineering clients
   // ════════════════════════════════════════════════════════════
   const clients = [
-    { clientName: "Tata Motors",                            companyName: "Tata Motors",                            phone: "8550937272", email: "SSG793525@tatamotors.com",                  address: "Chinchwad"      },
-    { clientName: "Shirodkar Preci Comp",                   companyName: "Shirodkar Preci Comp",                   phone: "8956311247", email: "adinath.sonawane@spcindia.com",             address: "Chinchwad"      },
-    { clientName: "Ask Engineers",                          companyName: "Ask Engineers",                          phone: "9689999900", email: "ajay.hegade@askgroupindia.com",             address: "Bhosari"        },
-    { clientName: "Efficient Precision & System Pvt. Ltd.", companyName: "Efficient Precision & System Pvt. Ltd.", phone: "9850899930", email: "epsplefficient@gmail.com",                  address: "Pune"           },
-    { clientName: "Calibit Systems Pvt. Ltd.",              companyName: "Calibit Systems Pvt. Ltd.",              phone: "9850959575", email: "neeraj.bannore@calibitsystems.com",         address: "Pune"           },
-    { clientName: "KBL",                                    companyName: "KBL",                                    phone: "9209061184", email: "nikhil.nirukhekar@kbl.co.in",              address: "Kirloskar Wadi" },
-    { clientName: "Prescient Technologies",                 companyName: "Prescient Technologies",                 phone: "8380017822", email: "vivekb@pre-scient.com",                    address: "Baner"          },
-    { clientName: "Eagle Burgmann",                         companyName: "Eagle Burgmann",                         phone: "9766571150", email: "Apoorva.Dongaonkar@in.eagleburgmann.com",  address: "Hadapsar"       },
-    { clientName: "Sansera Engineering Limited",            companyName: "Sansera Engineering Limited",            phone: "7387056042", email: "altaphusen_mujawar@sansera.in",             address: "Pune"           },
+    { clientName: "KCP Sugar & Industries",                                companyName: "KCP Sugar & Industries Ltd",                           email: "kcp.talegaon@kcpsugar.com",        phone: "9850112233", address: "Talegaon Dabhade, Pune" },
+    { clientName: "Bajaj Hindusthan Sugar",                               companyName: "Bajaj Hindusthan Sugar Ltd",                           email: "inventory@bajajhindusthan.com",    phone: "9823445566", address: "Loni, Ahmednagar" },
+    { clientName: "Maharashtra State Cooperative Sugar Factories Federation", companyName: "MSCSFF",                                          email: "procurement@mscsfed.com",          phone: "9890123456", address: "Pune, Maharashtra" },
+    { clientName: "IDMC Limited",                                         companyName: "IDMC Limited",                                        email: "stores@idmclimited.com",           phone: "9712345678", address: "Anand, Gujarat" },
+    { clientName: "Dalmia Bharat Sugar",                                  companyName: "Dalmia Bharat Sugar Industries Ltd",                   email: "spares.pune@dalmiabharat.com",     phone: "9881122334", address: "Pune, Maharashtra" },
+    { clientName: "Triveni Engineering",                                  companyName: "Triveni Engineering & Industries Ltd",                 email: "purchase@triveniengineering.com",  phone: "9456789012", address: "Muzaffarnagar, UP" },
+    { clientName: "Walchandnagar Industries",                             companyName: "Walchandnagar Industries Ltd",                        email: "procurement@walchandnagar.com",    phone: "9823567890", address: "Walchandnagar, Pune" },
+    { clientName: "Praj Industries",                                      companyName: "Praj Industries Ltd",                                 email: "materials@praj.net",               phone: "9922334455", address: "Hadapsar, Pune" },
+    { clientName: "Vasantdada Sugar Institute",                           companyName: "Vasantdada Sugar Institute",                          email: "vsi.stores@vsisugar.com",          phone: "9988776655", address: "Manjari, Pune" },
   ];
 
   for (const c of clients) {
@@ -150,100 +133,94 @@ async function main() {
       create: { ...c, status: "ACTIVE" },
     });
   }
-  console.log(`\n  ✓ ${clients.length} clients`);
+  console.log(`  ✓ ${clients.length} clients`);
 
   // ════════════════════════════════════════════════════════════
-  // 6. BILL OF MATERIALS
-  //    Helper: fetch a raw material record by exact name.
-  //    BOM entries are fully replaced each time seed runs so the
-  //    component list stays in sync with the definitions above.
+  // 6. BILL OF MATERIALS — realistic NHEC manufacturing BOMs
   // ════════════════════════════════════════════════════════════
-  const getRM = (name) => prisma.rawMaterial.findUnique({ where: { name } });
-  const getFP = (name) => prisma.finishedProduct.findUnique({ where: { name } });
+  // Helper: look up IDs
+  async function getRMId(name) {
+    const rm = await prisma.rawMaterial.findUnique({ where: { name } });
+    if (!rm) throw new Error(`Raw material not found: ${name}`);
+    return rm.id;
+  }
+  async function getFPId(name) {
+    const fp = await prisma.finishedProduct.findUnique({ where: { name } });
+    if (!fp) throw new Error(`Finished product not found: ${name}`);
+    return fp.id;
+  }
 
-  // ── BOM definitions ──────────────────────────────────────────
-  // format: { product: "<FP name>", parts: [{ name, qty }] }
   const bomDefs = [
     {
-      product: "Iotzee",
-      parts: [
-        { name: "PCB Board",         qty: 1 },
-        { name: "Microcontroller",   qty: 1 },
-        { name: "LoRa Radio Module", qty: 1 },
-        { name: "Li-Po Battery",     qty: 1 },
-        { name: "Antenna 868MHz",    qty: 1 },
-        { name: "Plastic Casing",    qty: 1 },
-        { name: "Instruction Card",  qty: 1 },
+      product: "Sugar Storage Silo 50MT",
+      items: [
+        { rm: "MS Plate IS 2062 E250 10mm",     qty: 3000 },
+        { rm: "MS Structural Channel ISMC150",  qty: 500  },
+        { rm: "MS Angle ISA 65x65x6",           qty: 300  },
+        { rm: "Welding Electrode E7018 3.15mm", qty: 80   },
+        { rm: "Industrial Paint Epoxy",         qty: 60   },
+        { rm: "Fastener Set M16x50",            qty: 500  },
       ],
     },
     {
-      product: "Display",
-      parts: [
-        { name: "LCD Display Panel",    qty: 1 },
-        { name: "Display Driver Board", qty: 1 },
-        { name: "Microcontroller",      qty: 1 },
-        { name: "Connecting Cable",     qty: 2 },
-        { name: "Display Bezel",        qty: 1 },
-        { name: "Plastic Casing",       qty: 1 },
-        { name: "Instruction Card",     qty: 1 },
+      product: "Belt Conveyor Assembly 10m",
+      items: [
+        { rm: "MS Structural Channel ISMC150",  qty: 200 },
+        { rm: "Conveyor Belt 500mm",            qty: 20  },
+        { rm: "Drive Pulley 500mm",             qty: 2   },
+        { rm: "Gear Motor 1.5kW",              qty: 1   },
+        { rm: "Bearing 6205-2RS",              qty: 8   },
+        { rm: "Fastener Set M16x50",           qty: 100 },
       ],
     },
     {
-      product: "Display Stand",
-      parts: [
-        { name: "Steel Base Plate", qty: 1 },
-        { name: "Mounting Bracket", qty: 1 },
-        { name: "Fastener Set",     qty: 1 },
-        { name: "Instruction Card", qty: 1 },
+      product: "Milk Storage Tank 5000L",
+      items: [
+        { rm: "SS Sheet SS304 2mm",            qty: 400 },
+        { rm: "SS316L Plate 3mm",              qty: 100 },
+        { rm: "Sanitary Valve 2inch",          qty: 4   },
+        { rm: "Temperature Sensor PT100",      qty: 2   },
+        { rm: "MIG Welding Wire 1.2mm",        qty: 20  },
+        { rm: "Argon Gas Cylinder",            qty: 3   },
       ],
     },
     {
-      product: "Hold-on Hold Kit",
-      parts: [
-        { name: "Hold Clamp Assembly", qty: 2 },
-        { name: "Rubber Gasket",       qty: 4 },
-        { name: "Hex Bolt M8",         qty: 4 },
-        { name: "Fastener Set",        qty: 1 },
-        { name: "Instruction Card",    qty: 1 },
+      product: "Sugar Elevator Assembly",
+      items: [
+        { rm: "MS Plate IS 2062 E250 10mm",     qty: 800 },
+        { rm: "MS Structural Channel ISMC150",  qty: 300 },
+        { rm: "Industrial Motor 5HP 3Phase",    qty: 1   },
+        { rm: "Bearing 6205-2RS",              qty: 6   },
+        { rm: "Welding Electrode E7018 3.15mm", qty: 30  },
+        { rm: "Fastener Set M16x50",           qty: 200 },
       ],
     },
     {
-      product: "IoT Tracking Device",
-      parts: [
-        { name: "Microcontroller", qty: 1 },
-        { name: "Sensor Module",   qty: 1 },
-        { name: "Plastic Casing",  qty: 1 },
+      product: "Industrial Structural Frame",
+      items: [
+        { rm: "MS Plate IS 2062 E250 10mm",     qty: 500 },
+        { rm: "MS Angle ISA 65x65x6",           qty: 200 },
+        { rm: "MS Round Bar 40mm",             qty: 100 },
+        { rm: "Welding Electrode E7018 3.15mm", qty: 20  },
+        { rm: "Industrial Paint Epoxy",         qty: 20  },
       ],
     },
   ];
 
-  console.log("");
+  let bomCount = 0;
   for (const def of bomDefs) {
-    const fp = await getFP(def.product);
-    if (!fp) {
-      console.warn(`  ⚠  Finished product "${def.product}" not found — skipping BOM.`);
-      continue;
+    const fpId = await getFPId(def.product);
+    for (const item of def.items) {
+      const rmId = await getRMId(item.rm);
+      await prisma.billOfMaterials.upsert({
+        where:  { finishedProductId_rawMaterialId: { finishedProductId: fpId, rawMaterialId: rmId } },
+        update: { quantityRequired: item.qty },
+        create: { finishedProductId: fpId, rawMaterialId: rmId, quantityRequired: item.qty },
+      });
+      bomCount++;
     }
-
-    // Resolve all raw material IDs first; warn on any missing names
-    const entries = [];
-    for (const part of def.parts) {
-      const rm = await getRM(part.name);
-      if (!rm) {
-        console.warn(`  ⚠  Raw material "${part.name}" not found — skipping BOM entry for ${def.product}.`);
-        continue;
-      }
-      entries.push({ finishedProductId: fp.id, rawMaterialId: rm.id, quantityRequired: part.qty });
-    }
-
-    // Atomically replace all BOM entries for this product
-    await prisma.$transaction([
-      prisma.billOfMaterials.deleteMany({ where: { finishedProductId: fp.id } }),
-      prisma.billOfMaterials.createMany({ data: entries }),
-    ]);
-
-    console.log(`  ✓ BOM: ${def.product.padEnd(22)} (${entries.length} component${entries.length !== 1 ? "s" : ""})`);
   }
+  console.log(`  ✓ ${bomCount} BOM entries across ${bomDefs.length} products`);
 
   // ════════════════════════════════════════════════════════════
   // DONE
