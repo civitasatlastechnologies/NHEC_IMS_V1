@@ -1,4 +1,4 @@
-# S2R2 Inventory Management System — Feature Reference
+# NHEC Inventory Management System — Feature Reference
 
 **Version:** 2.0
 **Built by:** Civitas Atlas Technologies Pvt. Ltd., Pune, India

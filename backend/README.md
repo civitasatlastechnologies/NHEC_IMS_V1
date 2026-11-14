@@ -1,4 +1,4 @@
-# S2R2 Inventory — Backend API
+# NHEC Inventory — Backend API
 
 **Express.js + Prisma 5 + PostgreSQL**
 Built by Civitas Atlas Technologies Pvt. Ltd., Pune, India

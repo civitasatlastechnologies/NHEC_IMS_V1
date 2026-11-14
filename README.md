@@ -1,9 +1,9 @@
-# S2R2 Inventory Management System
+# NHEC Inventory Management System
 
 **Built by Civitas Atlas Technologies Pvt. Ltd., Pune, India**
 Contact: civitasatlasco@gmail.com
 
-A full-stack IoT-integrated inventory management system for S2R2 Technologies —
+A full-stack IoT-integrated inventory management system for National Heavy Engineering Cooperative Limited (NHEC) —
 tracking raw materials, finished products, bill of materials, clients, and IoT devices
 with AI-powered decision intelligence (Civi AI).
 

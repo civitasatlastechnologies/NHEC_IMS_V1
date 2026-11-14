@@ -1,4 +1,4 @@
-# S2R2 Inventory — Deployment Guide
+# NHEC Inventory — Deployment Guide
 
 Two environments covered:
 - **Local Development** — PostgreSQL 17 + Express + Next.js on your machine

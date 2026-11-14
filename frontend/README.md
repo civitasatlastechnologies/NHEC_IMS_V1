@@ -1,4 +1,4 @@
-# S2R2 Inventory — Frontend
+# NHEC Inventory — Frontend
 
 **Next.js 14 App Router + Tailwind CSS**
 Built by Civitas Atlas Technologies Pvt. Ltd., Pune, India

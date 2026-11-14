@@ -1,4 +1,4 @@
-# S2R2 Inventory — Database Guide
+# NHEC Inventory — Database Guide
 
 **PostgreSQL 17 (local dev) / Neon Serverless PostgreSQL (production)**
 Managed via Prisma ORM 5.
@@ -86,7 +86,7 @@ npm run db:setup    # = db:push + db:seed
 
 1. Go to [console.neon.tech](https://console.neon.tech)
 2. New Project → name: `s2r2-inventory`
-3. Region: `ap-southeast-1` (Singapore) — closest to Pune
+3. Region: `ap-southeast-1` (Singapore) — closest to Talegaon Dabhade, Pune, Maharashtra
 
 ### Step 2 — Get connection strings
 

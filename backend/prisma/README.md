@@ -1,4 +1,4 @@
-# S2R2 Inventory — Prisma Schema Reference
+# NHEC Inventory — Prisma Schema Reference
 
 **Prisma 5.22 + PostgreSQL**
 Schema file: `backend/prisma/schema.prisma`
@@ -42,7 +42,7 @@ Table: `raw_materials`
 |-------|------|-------|
 | id | Int | PK, autoincrement |
 | name | String | UNIQUE |
-| category | String | e.g. Electronics, Sensors |
+| category | String | e.g. Steel Plate, Structural Section |
 | description | String? | optional |
 | quantity | Float | default: 0 |
 | unit | String | default: pcs |
@@ -225,24 +225,27 @@ emp4     / Emp4@2025     / EDITOR
 emp5     / Emp5@2025     / EDITOR
 ```
 
-**24 Raw Materials** — 6 core + 18 BOM-specific (electronics, mechanical, packaging, wireless, power)
+**24 Raw Materials** — 6 core + 18 BOM-specific. Seeded as NHEC's heavy
+engineering materials: steel plates, structural sections, welding consumables,
+bearings, motors and related shop-floor inputs used across sugar and dairy
+machinery builds.
 
-**5 Finished Products**
+**5 Finished Products** — NHEC machinery products rather than IoT components:
 ```
-Iotzee              — IoT tracking product
-Display             — 7" TFT display unit
-Display Stand       — mounting stand
-Hold-on Hold Kit    — pipe clamping kit
-IoT Tracking Device — basic IoT device
+Sugar Silo         — sugar storage silo
+Conveyor           — material handling conveyor
+Milk Tank          — stainless steel milk storage tank
+Elevator           — bucket elevator for material handling
+Structural Frame   — fabricated structural frame
 ```
 
 **5 Bill of Materials**
 ```
-Iotzee           — 7 components
-Display          — 7 components
-Display Stand    — 4 components
-Hold-on Hold Kit — 5 components
-IoT Tracking     — 3 components
+Sugar Silo         — 7 components
+Conveyor           — 7 components
+Milk Tank          — 4 components
+Elevator           — 5 components
+Structural Frame   — 3 components
 ```
 
 **9 Clients** — Tata Motors, KBL, Eagle Burgmann, Sansera Engineering, and others.
