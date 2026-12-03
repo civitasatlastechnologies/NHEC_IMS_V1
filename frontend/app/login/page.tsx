@@ -65,8 +65,8 @@ function LoginForm() {
             <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-4 ring-purple-100 dark:ring-purple-900">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nhecl-logo.svg"
-                alt="NHEC"
+                src="/nhec-logo.jpg"
+                alt="NHEC — National Heavy Engineering Cooperative Limited"
                 className="w-full h-full object-contain bg-white p-1"
               />
             </div>

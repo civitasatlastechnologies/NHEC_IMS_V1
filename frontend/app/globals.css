@@ -120,7 +120,7 @@
     @apply shrink-0 rounded-lg overflow-hidden;
     width: 2.6rem;
     height: 2.6rem;
-    background: rgba(255,255,255,0.96) url("/nhecl-logo.svg") center / contain no-repeat;
+    background: rgba(255,255,255,0.96) url("/nhec-logo.jpg") center / contain no-repeat;
     box-shadow: 0 1px 4px rgba(0,0,0,0.18);
   }
   @media (min-width: 768px) {

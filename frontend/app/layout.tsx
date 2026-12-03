@@ -4,12 +4,12 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title:       "National Heavy Engineering IMS",
+  title:       "NHEC IMS — National Heavy Engineering",
   description: "Inventory Management System — National Heavy Engineering Cooperative Limited, Talegaon Dabhade, Pune",
   icons: {
-    icon:     [{ url: "/favicon-circle.png", type: "image/png" }],
-    apple:    [{ url: "/favicon-circle.png", type: "image/png" }],
-    shortcut:   "/favicon-circle.png",
+    icon:     [{ url: "/nhec-logo.jpg", type: "image/jpeg" }],
+    apple:    [{ url: "/nhec-logo.jpg", type: "image/jpeg" }],
+    shortcut:   "/nhec-logo.jpg",
   },
 };
 
@@ -17,7 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Favicon — circular S2R2 logo on browser tab */}
+        {/* Favicon — NHEC logo on browser tab */}
         <link rel="icon"            type="image/png" href="/favicon-circle.png" />
         <link rel="shortcut icon"   type="image/png" href="/favicon-circle.png" />
         <link rel="apple-touch-icon"                 href="/favicon-circle.png" />
