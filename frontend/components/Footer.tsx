@@ -14,11 +14,11 @@ import { useEffect, useState } from "react";
 import { KeyRound, Eye, EyeOff, CheckCircle2, Mail, ShieldAlert } from "lucide-react";
 
 // ── Protected ownership constants (DO NOT MODIFY) ────────────
-const BRAND_NAME    = "S2R2 Inventory Management System";
+const BRAND_NAME    = "NHEC Inventory Management System";
 const BRAND_OWNER   = "Civitas Atlas Technologies Pvt. Ltd.";
 const BRAND_CITY    = "Talegaon Dabhade, Pune, Maharashtra";
 const BRAND_EMAIL   = "civitasatlasco@gmail.com";
-const BRAND_VERSION = "Version 1.0 — NHEC IMS";
+const BRAND_VERSION = "Version 1.0";
 
 // Structural integrity check — precomputed length of joined constants.
 // If any constant above is changed this will mismatch and the lock triggers.
@@ -185,7 +185,7 @@ export default function Footer() {
 
               {/* Contact */}
               <a
-                href={`mailto:${BRAND_EMAIL}?subject=S2R2%20Integrity%20Violation%20%E2%80%94%20Footer%20Tampered&body=Hello%2C%0A%0AThe%20application%20is%20showing%20the%20integrity%20lock%20screen.%20Please%20assist.%0A%0AThank%20you.`}
+                href={`mailto:${BRAND_EMAIL}?subject=NHEC%20IMS%20Integrity%20Violation%20%E2%80%94%20Footer%20Tampered&body=Hello%2C%0A%0AThe%20application%20is%20showing%20the%20integrity%20lock%20screen.%20Please%20assist.%0A%0AThank%20you.`}
                 className="w-full flex items-center justify-center gap-2 py-2.5 px-6
                            rounded-xl font-semibold text-sm transition-all
                            border border-gray-200 dark:border-gray-700
@@ -216,7 +216,7 @@ export default function Footer() {
       <div
         className="max-w-7xl mx-auto px-6 py-4
                    flex flex-col md:flex-row md:items-center
-                   justify-between gap-3"
+                   justify-between gap-3 md:pl-24"
       >
         {/* Left — product branding */}
         <div className="flex items-center gap-3">
@@ -231,7 +231,7 @@ export default function Footer() {
               {BRAND_NAME}
             </p>
             <p className="text-[11px] text-gray-500 dark:text-gray-400">
-              Heavy Engineering IMS &nbsp;·&nbsp; {BRAND_VERSION}
+              National Heavy Engineering Cooperative Ltd &nbsp;·&nbsp; {BRAND_VERSION}
             </p>
           </div>
         </div>

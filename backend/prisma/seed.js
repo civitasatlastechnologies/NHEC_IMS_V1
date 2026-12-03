@@ -18,14 +18,19 @@ async function main() {
   //    Upsert by username — safe to re-run, passwords re-hashed.
   // ════════════════════════════════════════════════════════════
   const users = [
-    { username: "sandeep", password: "Sandeep@2025", role: "ADMIN"  },
-    { username: "rohan",   password: "Rohan@2025",   role: "ADMIN"  },
-    { username: "akshay",  password: "Akshay@2025",  role: "ADMIN"  },
-    { username: "emp1",    password: "Emp1@2025",     role: "EDITOR" },
-    { username: "emp2",    password: "Emp2@2025",     role: "EDITOR" },
-    { username: "emp3",    password: "Emp3@2025",     role: "EDITOR" },
-    { username: "emp4",    password: "Emp4@2025",     role: "EDITOR" },
-    { username: "emp5",    password: "Emp5@2025",     role: "EDITOR" },
+    { username: "sandeep", password: "Admin@NHEC2025", role: "ADMIN"  },
+    { username: "rohan",   password: "Admin@NHEC2026", role: "ADMIN"  },
+    { username: "akshay",  password: "Admin@NHEC2027", role: "ADMIN"  },
+    { username: "emp1",    password: "Nhec@Emp1001",   role: "EDITOR" },
+    { username: "emp2",    password: "Nhec@Emp1002",   role: "EDITOR" },
+    { username: "emp3",    password: "Nhec@Emp1003",   role: "EDITOR" },
+    { username: "emp4",    password: "Nhec@Emp1004",   role: "EDITOR" },
+    { username: "emp5",    password: "Nhec@Emp1005",   role: "EDITOR" },
+    { username: "emp6",    password: "Nhec@Emp1006",   role: "EDITOR" },
+    { username: "emp7",    password: "Nhec@Emp1007",   role: "EDITOR" },
+    { username: "emp8",    password: "Nhec@Emp1008",   role: "EDITOR" },
+    { username: "emp9",    password: "Nhec@Emp1009",   role: "EDITOR" },
+    { username: "emp10",   password: "Nhec@Emp1010",   role: "EDITOR" },
   ];
 
   for (const u of users) {
