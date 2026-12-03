@@ -14,11 +14,13 @@ interface Message {
 }
 
 const STARTERS = [
-  "Which products can I manufacture right now?",
-  "What raw materials need urgent restocking?",
-  "Give me this week's replenishment plan",
-  "Which items have the highest consumption rate?",
-  "Summarize current inventory health",
+  "Which sugar machinery products can NHEC manufacture right now?",
+  "What structural steel materials need urgent restocking?",
+  "Give me this week's welding consumables replenishment plan",
+  "Which raw materials have the highest consumption rate?",
+  "Summarize NHEC's current inventory health",
+  "What is the material requirement for Belt Conveyor Assembly?",
+  "Which items are critically low in the Raw Material Store?",
 ];
 
 function TypingIndicator() {
@@ -40,7 +42,7 @@ export default function CiviAIChatPage() {
   const [messages,  setMessages]  = useState<Message[]>([
     {
       role:      "assistant",
-      content:   "Hello! I'm **Civi AI**, your inventory assistant.\n\nI analyse real-time stock levels, manufacture readiness, and replenishment needs. Ask me anything about your inventory.",
+      content:   "Hello! I'm **Civi AI**, the inventory assistant for **National Heavy Engineering Cooperative Limited (NHEC)**, Talegaon Dabhade, Pune.\n\nI'm powered by **Civitas Atlas Technologies Pvt. Ltd.** and connected to your live NHEC store data — raw materials, finished machinery, manufacture readiness, and replenishment needs.\n\nAsk me anything about NHEC's inventory, production, or procurement.",
       timestamp: new Date(),
     },
   ]);
