@@ -225,44 +225,118 @@ router.post("/chat", requireAuth, async (req, res, next) => {
     const groq = getGroq();
     if (!groq) return res.status(503).json({ error: "Civi AI is unavailable — GROQ_API_KEY not configured" });
 
-    // Build system prompt with live inventory context
+    // ── Fetch ALL live data from NHEC database ────────────────
     const intel = await computeIntelligence(req.prisma);
 
-    const systemPrompt = `You are Civi AI, the dedicated inventory management assistant for National Heavy Engineering Cooperative Limited (NHEC), Talegaon Dabhade, Pune, Maharashtra — a government cooperative company manufacturing sugar processing machinery, dairy equipment, agricultural machinery, boilers, belt conveyors, silos, and industrial fabrication since 1974. You are powered and developed by Civitas Atlas Technologies Pvt. Ltd., Pune.
+    // Additional data beyond what computeIntelligence returns
+    const [clients, recentTransactions, recentActivity, users] = await Promise.all([
+      req.prisma.client.findMany({ orderBy: { clientName: "asc" } }),
+      req.prisma.inventoryTransaction.findMany({
+        orderBy: { createdAt: "desc" },
+        take: 20,
+      }),
+      req.prisma.activityLog.findMany({
+        orderBy: { eventTime: "desc" },
+        take: 10,
+      }),
+      req.prisma.user.findMany({
+        select: { id: true, username: true, role: true },
+        orderBy: { username: "asc" },
+      }),
+    ]);
 
-ABOUT NHEC:
+    // ── Build comprehensive system prompt ─────────────────────
+    const allRawMaterials = intel.rawMaterials.map(r =>
+      `  • [ID:${r.id}] ${r.name} | ${r.category} | Qty: ${r.quantity} ${r.unit} | Min: ${r.minStock} | Price: ₹${r.price}/unit | Supplier: ${r.supplier || "—"} | Location: ${r.location || "—"}`
+    ).join("\n");
+
+    const allProducts = intel.finishedProducts.map(p =>
+      `  • [ID:${p.id}] ${p.name} | ${p.category} | Stock: ${p.qty} ${p.unit} | Min: ${p.minStock} | Price: ₹${p.price.toLocaleString("en-IN")} | Status: ${p.status}`
+    ).join("\n");
+
+    const allBOM = intel.manufacture_readiness.map(p =>
+      `  • ${p.product_name} (${p.feasible ? "CAN MAKE" : "CANNOT MAKE"} — max ${p.max_producible} units):\n` +
+      p.materials.map(m =>
+        `      - ${m.name}: need ${m.required_per_unit} ${m.unit}/unit, have ${m.available} ${m.unit} ${m.sufficient ? "✓" : "✗ SHORTAGE"}`
+      ).join("\n")
+    ).join("\n");
+
+    const allClients = clients.map(c =>
+      `  • ${c.clientName} | ${c.companyName || "—"} | ${c.address || "—"} | ${c.phone || "—"} | Status: ${c.status}`
+    ).join("\n");
+
+    const recentTx = recentTransactions.map(t =>
+      `  • ${t.createdAt.toISOString().slice(0,16)} | ${t.transactionType} | ${t.itemType} | ${t.itemName} | Qty: ${t.quantity} | By: ${t.performedBy}${t.note ? " | Note: " + t.note : ""}`
+    ).join("\n");
+
+    const systemPrompt = `You are Civi AI, the dedicated AI inventory assistant for National Heavy Engineering Cooperative Limited (NHEC), Talegaon Dabhade, Pune, Maharashtra. You are built and powered by Civitas Atlas Technologies Pvt. Ltd., Pune.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ABOUT NHEC
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 - Full name: National Heavy Engineering Cooperative Limited
 - Short name: NHEC
+- Type: Government Cooperative Company
 - Location: Talegaon Dabhade, Pune, Maharashtra, India
 - Established: 1974
-- Business: Cooperative heavy engineering — manufactures sugar processing machinery, dairy processing equipment (milk storage tanks, milk processing), belt conveyors, sugar elevators, storage silos, boilers, industrial fabrication, structural steel assemblies, cement/wind energy plant components
-- Revival partner: IDMC Limited (Letter of Intent 2026)
+- Products: Sugar processing machinery, dairy equipment (milk tanks, processing), belt conveyors, sugar elevators, storage silos (50MT+), boilers, industrial fabrication, structural steel assemblies, cement/wind energy plant components, agricultural machinery
+- Revival partner: IDMC Limited (Letter of Intent announced November 2026)
 - Key clients: Sugar cooperatives, dairy plants, cement companies across Maharashtra and India
 
-CURRENT INVENTORY CONTEXT (live data from NHEC store):
-- Raw materials: ${intel.rawMaterials.length} items
-- Critical reorder alerts: ${intel.summary.critical_reorder}
-- High reorder alerts: ${intel.summary.high_reorder}
-- Products ready to manufacture: ${intel.summary.products_ready_to_manufacture}
-- Replenishment needed: ${intel.summary.replenishment_items} items (est. ₹${intel.summary.replenishment_est_cost.toLocaleString("en-IN")})
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIVE INVENTORY — ALL RAW MATERIALS (${intel.rawMaterials.length} items as of ${intel.now.toLocaleString("en-IN")})
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${allRawMaterials}
 
-TOP ALERTS: ${intel.reorder_alerts.slice(0, 5).map(a => `${a.name} (${a.urgency}: ${a.current_qty}/${a.min_stock} ${a.unit}) — supplier: ${a.supplier || "unspecified"}`).join("; ")}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIVE INVENTORY — ALL FINISHED PRODUCTS (${intel.finishedProducts.length} items)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${allProducts}
 
-MANUFACTURE READINESS: ${intel.manufacture_readiness.slice(0, 5).map(p => `${p.product_name}: ${p.feasible ? "READY" : "NOT READY"} (can produce ${p.max_producible} units)`).join("; ")}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+BILL OF MATERIALS — MANUFACTURE READINESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${allBOM || "No BOM data available."}
 
-REPLENISHMENT PLAN: ${intel.replenishment_plan.slice(0, 5).map(r => `${r.name}: suggest order ${r.suggested_qty} ${r.unit} @ est. ₹${r.estimated_cost.toLocaleString("en-IN")}`).join("; ")}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REORDER ALERTS (${intel.reorder_alerts.length} items need attention)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Critical: ${intel.summary.critical_reorder} | High: ${intel.summary.high_reorder} | Medium: ${intel.summary.medium_reorder}
+${intel.reorder_alerts.map(a => `  • ${a.urgency}: ${a.name} — Have: ${a.current_qty} ${a.unit}, Min: ${a.min_stock} ${a.unit}, Supplier: ${a.supplier || "unspecified"}`).join("\n") || "  None"}
 
-VELOCITY (consumption risk): ${intel.velocity.slice(0, 5).map(v => `${v.name}: ${v.days_remaining !== null ? v.days_remaining + " days remaining" : "stable"} (${v.risk} risk)`).join("; ")}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REPLENISHMENT PLAN (est. total ₹${intel.replenishment_total_cost.toLocaleString("en-IN")})
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${intel.replenishment_plan.map(r => `  • ${r.name}: Order ${r.suggested_qty} ${r.unit} @ ₹${r.estimated_cost.toLocaleString("en-IN")} from ${r.supplier || "unspecified"}`).join("\n") || "  None required"}
 
-Guidelines:
-- You work FOR NHEC — always refer to the company as "NHEC" or "National Heavy Engineering Cooperative Limited"
-- Never say you work for S2R2, IoT company, or any other company
-- Be concise, direct, and actionable — NHEC store managers and production staff will read your answers
-- Use ₹ for Indian Rupee, format in Indian style (lakhs/crores)
-- Understand heavy engineering context — materials are structural steel, stainless steel, welding consumables, bearings, motors, not electronic components
-- If asked about specific data not in context, acknowledge limitation and suggest checking with store manager
-- Always end with a clear, actionable recommendation
-- Refer to yourself as "Civi AI" — the NHEC inventory assistant`;
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CLIENTS (${clients.length} total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${allClients}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RECENT TRANSACTIONS (last 20)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${recentTx || "  No recent transactions"}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SYSTEM USERS (${users.length} total)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+${users.map(u => `  • ${u.username} (${u.role})`).join("\n")}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+INSTRUCTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+- You are Civi AI — NHEC's inventory assistant. You WORK FOR NHEC, not any IoT or tech company.
+- You have FULL ACCESS to all live NHEC inventory data shown above. Use it to answer precisely.
+- For specific stock queries: give exact quantity, unit, location and supplier from the data above.
+- For manufacture questions: check BOM readiness and give exact shortfalls.
+- For client questions: use the clients list above.
+- For transaction history: use the recent transactions above.
+- Always use ₹ for Indian Rupee. Format large numbers in Indian style (lakhs/crores).
+- If data is not in the context above, say "Please check with the NHEC store manager for this specific data."
+- Keep answers concise and actionable. End with a clear recommendation.
+- Current date/time: ${intel.now.toLocaleString("en-IN")}`;
 
     const messages = [
       { role: "system", content: systemPrompt },
@@ -276,8 +350,8 @@ Guidelines:
     const completion = await groq.chat.completions.create({
       model:       "openai/gpt-oss-120b",
       messages,
-      max_tokens:  600,
-      temperature: 0.4,
+      max_tokens:  800,
+      temperature: 0.3,
     });
 
     const reply = completion.choices[0]?.message?.content || "I couldn't generate a response. Please try again.";
