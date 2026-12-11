@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { KeyRound, Eye, EyeOff, CheckCircle2, Mail, ShieldAlert } from "lucide-react";
 
 // ── Protected ownership constants (DO NOT MODIFY) ────────────
-const BRAND_NAME    = "NHEC Inventory Management System";
+const BRAND_NAME    = "EIM Smart Inventory & Manufacturing System";
 const BRAND_OWNER   = "Civitas Atlas Technologies Pvt. Ltd.";
 const BRAND_CITY    = "Talegaon Dabhade, Pune, Maharashtra";
 const BRAND_EMAIL   = "civitasatlasco@gmail.com";
@@ -22,7 +22,7 @@ const BRAND_VERSION = "Version 1.0";
 
 // Structural integrity check — precomputed length of joined constants.
 // If any constant above is changed this will mismatch and the lock triggers.
-const BRAND_CHECK_EXPECTED = 130; // do not change
+const BRAND_CHECK_EXPECTED = 140; // do not change
 
 // Builder override key — allows Civitas Atlas team to bypass lock
 // and restore the footer without losing access to the app.
@@ -78,7 +78,7 @@ export default function Footer() {
   if (tampered && !bypassed) {
     return (
       <div className="fixed inset-0 z-[9999] flex items-center justify-center p-6"
-        style={{ background: "linear-gradient(135deg, #1e1b4b 0%, #3b0764 50%, #4c1d95 100%)" }}
+        style={{ background: "linear-gradient(135deg, #0d2b2b 0%, #0d9488 50%, #14b8a6 100%)" }}
       >
         {/* Blobs */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
@@ -169,7 +169,7 @@ export default function Footer() {
                   className="w-full flex items-center justify-center gap-2 py-3 px-6
                              rounded-xl font-bold text-sm text-white transition-all
                              active:scale-[0.98] shadow-lg shadow-blue-500/30"
-                  style={{ background: "linear-gradient(90deg, #6d28d9, #7c3aed)" }}
+                  style={{ background: "linear-gradient(90deg, #0d2b2b, #0d9488)" }}
                 >
                   <KeyRound size={15} />
                   Unlock for Maintenance
@@ -222,8 +222,8 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/nhec-logo.jpg"
-            alt="NHEC Logo"
+            src="/eim-logo.svg"
+            alt="EIM Logo"
             className="h-7 w-auto object-contain"
           />
           <div className="leading-tight">
@@ -231,7 +231,7 @@ export default function Footer() {
               {BRAND_NAME}
             </p>
             <p className="text-[11px] text-gray-500 dark:text-gray-400">
-              National Heavy Engineering Cooperative Ltd &nbsp;·&nbsp; {BRAND_VERSION}
+              Energy in Motion Limited &nbsp;·&nbsp; {BRAND_VERSION}
             </p>
           </div>
         </div>

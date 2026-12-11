@@ -1,9 +1,6 @@
-// prisma/seed.js — Run with: npm run db:seed
-// ─────────────────────────────────────────────────────────────
-// NHEC IMS — Full seed for National Heavy Engineering Cooperative Limited
-// Safe to re-run — all upserts keyed by name/email/username.
-// Live stock quantities never overwritten on re-run.
-// ─────────────────────────────────────────────────────────────
+// prisma/seed.js — EIM IMS Seed Data
+// Energy in Motion Limited — Smart Inventory & Manufacturing System
+// Run with: npm run db:seed
 "use strict";
 
 const { PrismaClient } = require("@prisma/client");
@@ -11,25 +8,25 @@ const bcrypt           = require("bcryptjs");
 const prisma           = new PrismaClient();
 
 async function main() {
-  console.log("🌱 Seeding NHEC IMS database …\n");
+  console.log("🌱 Seeding EIM IMS database …\n");
 
   // ══════════════════════════════════════════════════════
   // 1. USERS
   // ══════════════════════════════════════════════════════
   const users = [
-    { username: "sandeep", password: "Admin@NHEC2025", role: "ADMIN"  },
-    { username: "rohan",   password: "Admin@NHEC2026", role: "ADMIN"  },
-    { username: "akshay",  password: "Admin@NHEC2027", role: "ADMIN"  },
-    { username: "emp1",    password: "Nhec@Emp1001",   role: "EDITOR" },
-    { username: "emp2",    password: "Nhec@Emp1002",   role: "EDITOR" },
-    { username: "emp3",    password: "Nhec@Emp1003",   role: "EDITOR" },
-    { username: "emp4",    password: "Nhec@Emp1004",   role: "EDITOR" },
-    { username: "emp5",    password: "Nhec@Emp1005",   role: "EDITOR" },
-    { username: "emp6",    password: "Nhec@Emp1006",   role: "EDITOR" },
-    { username: "emp7",    password: "Nhec@Emp1007",   role: "EDITOR" },
-    { username: "emp8",    password: "Nhec@Emp1008",   role: "EDITOR" },
-    { username: "emp9",    password: "Nhec@Emp1009",   role: "EDITOR" },
-    { username: "emp10",   password: "Nhec@Emp1010",   role: "EDITOR" },
+    { username: "admin",    password: "Admin@EIM2025",   role: "ADMIN"  },
+    { username: "manager",  password: "Manager@EIM2025", role: "ADMIN"  },
+    { username: "store1",   password: "Store@EIM1001",   role: "EDITOR" },
+    { username: "store2",   password: "Store@EIM1002",   role: "EDITOR" },
+    { username: "prod1",    password: "Prod@EIM1001",    role: "EDITOR" },
+    { username: "prod2",    password: "Prod@EIM1002",    role: "EDITOR" },
+    { username: "quality1", password: "QC@EIM1001",      role: "EDITOR" },
+    { username: "quality2", password: "QC@EIM1002",      role: "EDITOR" },
+    { username: "procure1", password: "PO@EIM1001",      role: "EDITOR" },
+    { username: "procure2", password: "PO@EIM1002",      role: "EDITOR" },
+    { username: "viewer1",  password: "View@EIM1001",    role: "VIEWER" },
+    { username: "viewer2",  password: "View@EIM1002",    role: "VIEWER" },
+    { username: "service1", password: "Svc@EIM1001",     role: "EDITOR" },
   ];
 
   for (const u of users) {
@@ -43,56 +40,42 @@ async function main() {
   console.log(`  ✓ ${users.length} users`);
 
   // ══════════════════════════════════════════════════════
-  // 2. RAW MATERIALS — 38 NHEC heavy engineering materials
+  // 2. RAW MATERIALS — EV Components & Battery Materials
   // ══════════════════════════════════════════════════════
   const rawMaterials = [
-    // Structural Steel
-    { name: "MS Plate IS 2062 E250 10mm",        category: "Structural Steel",      description: "IS 2062 Grade E250 10mm thick mild steel plate",        quantity: 5000,  unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 500,  price: 62    },
-    { name: "MS Structural Channel ISMC150",      category: "Structural Steel",      description: "ISMC 150 mild steel channel for frames and conveyors",   quantity: 2000,  unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 300,  price: 65    },
-    { name: "MS Angle ISA 65x65x6",               category: "Structural Steel",      description: "ISA 65x65x6mm equal angle mild steel",                   quantity: 1500,  unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 200,  price: 63    },
-    { name: "MS Round Bar 40mm",                  category: "Structural Steel",      description: "40mm diameter mild steel round bar",                     quantity: 1200,  unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 200,  price: 68    },
-    { name: "MS I-Beam ISMB 200",                 category: "Structural Steel",      description: "ISMB 200 mild steel I-beam for heavy structures",         quantity: 1000,  unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 150,  price: 68    },
-    { name: "MS Flat Bar 50x6mm",                 category: "Structural Steel",      description: "50x6mm mild steel flat bar IS 2062",                     quantity: 800,   unit: "KG",  supplier: "SAIL",                  location: "Raw Material Store",  minStock: 100,  price: 65    },
-    { name: "MS Pipe 4 inch Sch 40",              category: "Structural Steel",      description: "4-inch medium duty MS pipe schedule 40",                 quantity: 500,   unit: "MTR", supplier: "Jindal Steel",           location: "Raw Material Store",  minStock: 50,   price: 850   },
-    // Stainless Steel
-    { name: "SS Sheet SS304 2mm",                 category: "Stainless Steel",       description: "SS304 2mm thick food-grade stainless steel sheet",        quantity: 800,   unit: "KG",  supplier: "JSW Steel",              location: "Raw Material Store",  minStock: 100,  price: 285   },
-    { name: "SS316L Plate 3mm",                   category: "Stainless Steel",       description: "SS316L corrosion-resistant plate 3mm",                   quantity: 400,   unit: "KG",  supplier: "JSW Steel",              location: "Raw Material Store",  minStock: 50,   price: 320   },
-    { name: "SS304 Round Bar 50mm",               category: "Stainless Steel",       description: "SS304 stainless round bar 50mm diameter",                quantity: 200,   unit: "KG",  supplier: "Bhansali Steel",         location: "Raw Material Store",  minStock: 30,   price: 380   },
-    { name: "GI Sheet 1.6mm",                     category: "Sheet Metal",           description: "Galvanised iron sheet 1.6mm thick",                      quantity: 300,   unit: "KG",  supplier: "JSW Steel",              location: "Raw Material Store",  minStock: 50,   price: 95    },
-    // Mechanical
-    { name: "Bearing 6205-2RS",                   category: "Mechanical Components", description: "Deep groove ball bearing 6205-2RS 25mm bore",            quantity: 48,    unit: "PCS", supplier: "SKF India",              location: "Mechanical Store",    minStock: 10,   price: 380   },
-    { name: "Bearing 6305-2RS",                   category: "Mechanical Components", description: "Deep groove ball bearing 6305-2RS for heavier shafts",   quantity: 30,    unit: "PCS", supplier: "SKF India",              location: "Mechanical Store",    minStock: 6,    price: 520   },
-    { name: "Conveyor Belt 500mm",                category: "Mechanical Components", description: "500mm wide rubber conveyor belt",                        quantity: 60,    unit: "MTR", supplier: "Fenner India",           location: "Mechanical Store",    minStock: 10,   price: 1200  },
-    { name: "Drive Pulley 500mm",                 category: "Mechanical Components", description: "500mm dia lagged drive pulley for belt conveyor",         quantity: 6,     unit: "PCS", supplier: "Rexnord India",          location: "Mechanical Store",    minStock: 2,    price: 8500  },
-    { name: "Shaft Coupling Flexible",            category: "Mechanical Components", description: "Flexible jaw coupling for motor-gearbox",                quantity: 12,    unit: "PCS", supplier: "Rexnord India",          location: "Mechanical Store",    minStock: 3,    price: 2200  },
-    { name: "V-Belt A-Section",                   category: "Mechanical Components", description: "V-belt A-section power transmission",                    quantity: 50,    unit: "PCS", supplier: "Gates India",             location: "Mechanical Store",    minStock: 10,   price: 180   },
-    { name: "Hydraulic Cylinder 50mm",            category: "Mechanical Components", description: "50mm bore hydraulic cylinder 300mm stroke",              quantity: 4,     unit: "PCS", supplier: "Parker Hannifin",        location: "Mechanical Store",    minStock: 1,    price: 12500 },
-    { name: "Mechanical Seal 25mm",               category: "Mechanical Components", description: "Single mechanical seal 25mm shaft for pumps",            quantity: 20,    unit: "PCS", supplier: "EagleBurgmann India",    location: "Mechanical Store",    minStock: 4,    price: 1800  },
-    // Electrical
-    { name: "Industrial Motor 5HP 3Phase",        category: "Electrical",            description: "5HP 3-phase induction motor 1440RPM",                   quantity: 6,     unit: "PCS", supplier: "Kirloskar Electric",     location: "Electrical Store",    minStock: 2,    price: 18500 },
-    { name: "Gear Motor 1.5kW",                   category: "Electrical",            description: "1.5kW helical gear motor 25RPM output",                  quantity: 8,     unit: "PCS", supplier: "Elecon Engineering",     location: "Electrical Store",    minStock: 2,    price: 22000 },
-    { name: "Copper Cable 4sqmm",                 category: "Electrical",            description: "3-core copper flexible cable 4 sq mm",                  quantity: 500,   unit: "MTR", supplier: "Polycab India",          location: "Electrical Store",    minStock: 50,   price: 125   },
-    { name: "MCB 32A Single Pole",                category: "Electrical",            description: "32A single pole MCB Type C 10kA",                        quantity: 20,    unit: "PCS", supplier: "Legrand India",          location: "Electrical Store",    minStock: 4,    price: 420   },
-    { name: "VFD 5HP 3Phase",                     category: "Electrical",            description: "5HP variable frequency drive 3-phase 415V",              quantity: 4,     unit: "PCS", supplier: "ABB India",              location: "Electrical Store",    minStock: 1,    price: 22000 },
-    { name: "Contactor 25A",                      category: "Electrical",            description: "25A electromagnetic contactor 240V coil",                quantity: 15,    unit: "PCS", supplier: "Siemens India",          location: "Electrical Store",    minStock: 3,    price: 850   },
-    // Welding Consumables
-    { name: "Welding Electrode E7018 3.15mm",     category: "Welding Consumables",   description: "E7018 low hydrogen electrode 3.15mm",                    quantity: 500,   unit: "KG",  supplier: "D&H Welding",            location: "Consumables Store",   minStock: 50,   price: 220   },
-    { name: "Welding Electrode E6013 3.15mm",     category: "Welding Consumables",   description: "E6013 general purpose electrode 3.15mm",                 quantity: 300,   unit: "KG",  supplier: "D&H Welding",            location: "Consumables Store",   minStock: 30,   price: 180   },
-    { name: "MIG Welding Wire 1.2mm",             category: "Welding Consumables",   description: "ER70S-6 MIG wire 1.2mm 15kg spool",                      quantity: 120,   unit: "KG",  supplier: "D&H Welding",            location: "Consumables Store",   minStock: 20,   price: 195   },
-    { name: "Argon Gas Cylinder",                 category: "Welding Consumables",   description: "99.99% pure argon 47L cylinder for TIG welding",         quantity: 15,    unit: "CYL", supplier: "Linde India",            location: "Consumables Store",   minStock: 3,    price: 1800  },
-    { name: "CO2 Gas Cylinder",                   category: "Welding Consumables",   description: "CO2 gas 47L cylinder for MIG welding",                   quantity: 10,    unit: "CYL", supplier: "Linde India",            location: "Consumables Store",   minStock: 2,    price: 1200  },
-    // Surface Finishing
-    { name: "Industrial Paint Epoxy",             category: "Surface Finishing",     description: "2-component epoxy paint industrial grey",                quantity: 200,   unit: "LTR", supplier: "Berger Paints",          location: "Consumables Store",   minStock: 30,   price: 420   },
-    { name: "Industrial Primer Red Oxide",        category: "Surface Finishing",     description: "Red oxide primer for steel anti-corrosion",              quantity: 100,   unit: "LTR", supplier: "Berger Paints",          location: "Consumables Store",   minStock: 20,   price: 185   },
-    // Hardware
-    { name: "Fastener Set M16x50",               category: "Hardware",              description: "M16x50mm hex bolt nut washer set Grade 8.8",             quantity: 2000,  unit: "SET", supplier: "Sundram Fasteners",      location: "Hardware Store",      minStock: 200,  price: 35    },
-    { name: "PTFE Thread Seal Tape",             category: "Hardware",              description: "12mm PTFE thread seal tape for pipe fittings",           quantity: 200,   unit: "PCS", supplier: "Pidilite Industries",    location: "Hardware Store",      minStock: 30,   price: 18    },
-    // Consumables
-    { name: "Grinding Wheel 230mm",              category: "Consumables",           description: "Depressed centre grinding wheel 230x6mm",                quantity: 100,   unit: "PCS", supplier: "Saint-Gobain Abrasives", location: "Consumables Store",   minStock: 20,   price: 85    },
-    { name: "Cutting Disc 230mm",                category: "Consumables",           description: "Thin cutting disc 230x2mm inox",                         quantity: 150,   unit: "PCS", supplier: "Saint-Gobain Abrasives", location: "Consumables Store",   minStock: 30,   price: 55    },
-    // Dairy / Instrumentation
-    { name: "Sanitary Valve 2inch",              category: "Dairy Components",      description: "SS316 2-inch sanitary butterfly valve for milk tanks",   quantity: 24,    unit: "PCS", supplier: "Alfa Laval India",       location: "Mechanical Store",    minStock: 4,    price: 4200  },
-    { name: "Temperature Sensor PT100",          category: "Instrumentation",       description: "PT100 RTD temperature sensor 0-200C for dairy tanks",   quantity: 20,    unit: "PCS", supplier: "Endress+Hauser",         location: "Instrument Store",    minStock: 4,    price: 2800  },
+    // ── Battery Components ────────────────────────────
+    { name: "Lithium Iron Phosphate Cell (LFP) 3.2V 100Ah", category: "Battery Cells",          description: "LFP prismatic cell, 3.2V 100Ah for heavy-duty battery packs",         quantity: 2400, unit: "PCS", supplier: "CATL India",             location: "Battery Store",        minStock: 400,  price: 4200  },
+    { name: "NMC Lithium Cell 3.7V 50Ah",                  category: "Battery Cells",          description: "NMC cylindrical cell 3.7V 50Ah for high-performance applications",    quantity: 1200, unit: "PCS", supplier: "BYD India",              location: "Battery Store",        minStock: 200,  price: 3800  },
+    { name: "Battery Management System (BMS) 48V",         category: "Battery Electronics",    description: "Active BMS 48V 500A for Li-ion battery pack management",               quantity: 80,   unit: "PCS", supplier: "Elcon Technologies",     location: "Electronics Store",    minStock: 15,   price: 28500 },
+    { name: "Battery Management System (BMS) 72V",         category: "Battery Electronics",    description: "Active BMS 72V 600A for heavy-duty battery packs",                     quantity: 60,   unit: "PCS", supplier: "Elcon Technologies",     location: "Electronics Store",    minStock: 10,   price: 35000 },
+    { name: "Battery Module Housing Aluminium",            category: "Battery Enclosures",     description: "Extruded aluminium module housing for Li-ion cell assembly",            quantity: 200,  unit: "PCS", supplier: "Minda Industries",       location: "Battery Store",        minStock: 40,   price: 8500  },
+    { name: "Battery Pack Enclosure Steel",                category: "Battery Enclosures",     description: "IP67 steel battery pack enclosure for HCV applications",                quantity: 50,   unit: "PCS", supplier: "Mahindra CIE",          location: "Battery Store",        minStock: 10,   price: 42000 },
+    { name: "High Voltage Connector 500V",                 category: "Battery Connectors",     description: "HV connector 500V 200A orange for battery pack connections",            quantity: 300,  unit: "PCS", supplier: "TE Connectivity India",  location: "Electronics Store",    minStock: 50,   price: 1850  },
+    { name: "Battery Cable 50sqmm High Voltage",           category: "Battery Cables",         description: "50sqmm silicon insulated HV cable orange for battery connections",      quantity: 800,  unit: "MTR", supplier: "Polycab India",          location: "Electronics Store",    minStock: 100,  price: 580   },
+    { name: "Cell Interconnect Busbar Copper",             category: "Battery Components",     description: "Nickel-plated copper busbar for cell-to-cell interconnection",          quantity: 1500, unit: "PCS", supplier: "Advance Metaliks",       location: "Battery Store",        minStock: 300,  price: 320   },
+    { name: "Thermal Management Pad",                      category: "Battery Components",     description: "Phase change thermal interface pad for battery cell cooling",            quantity: 2000, unit: "PCS", supplier: "Henkel India",           location: "Battery Store",        minStock: 400,  price: 185   },
+    // ── Electric Drivetrain ───────────────────────────
+    { name: "PMSM Electric Motor 150kW",                   category: "Electric Motors",        description: "Permanent magnet synchronous motor 150kW 3000RPM for HCV drive",        quantity: 20,   unit: "PCS", supplier: "BHEL",                   location: "Drivetrain Store",     minStock: 4,    price: 285000},
+    { name: "Motor Controller 150kW IGBT",                 category: "Power Electronics",      description: "IGBT motor controller 150kW 650V for PMSM drive system",                quantity: 20,   unit: "PCS", supplier: "Continental India",      location: "Drivetrain Store",     minStock: 4,    price: 125000},
+    { name: "DC-DC Converter 600V to 24V",                 category: "Power Electronics",      description: "Bidirectional DC-DC converter 600V to 24V 5kW for auxiliary systems",   quantity: 30,   unit: "PCS", supplier: "Elcon Technologies",     location: "Electronics Store",    minStock: 6,    price: 48000 },
+    { name: "On-Board Charger (OBC) 22kW",                 category: "Charging Components",    description: "On-board charger 22kW AC for depot overnight charging",                  quantity: 25,   unit: "PCS", supplier: "Delta Electronics India",location: "Electronics Store",    minStock: 5,    price: 95000 },
+    { name: "Vehicle Control Unit (VCU)",                  category: "Vehicle Electronics",    description: "Central vehicle control unit for EV system management",                  quantity: 30,   unit: "PCS", supplier: "Bosch India",            location: "Electronics Store",    minStock: 6,    price: 65000 },
+    // ── Vehicle Structural ────────────────────────────
+    { name: "Chassis Frame Assembly HCV",                  category: "Chassis Components",     description: "Ladder frame chassis for heavy commercial electric vehicle",             quantity: 15,   unit: "PCS", supplier: "Tata AutoComp",          location: "Assembly Store",       minStock: 3,    price: 185000},
+    { name: "Front Axle Assembly",                         category: "Axle & Suspension",      description: "Front steering axle assembly for 40T GVW electric truck",                quantity: 20,   unit: "PCS", supplier: "Meritor India",          location: "Assembly Store",       minStock: 4,    price: 95000 },
+    { name: "Rear Axle Assembly",                          category: "Axle & Suspension",      description: "Drive rear axle for electric HCV 40T GVW",                               quantity: 20,   unit: "PCS", supplier: "Meritor India",          location: "Assembly Store",       minStock: 4,    price: 125000},
+    { name: "Air Brake System Assembly",                   category: "Braking System",         description: "Full air brake system assembly for heavy commercial vehicle",             quantity: 20,   unit: "SET", supplier: "Knorr-Bremse India",     location: "Assembly Store",       minStock: 4,    price: 68000 },
+    { name: "Wiring Harness Main Vehicle",                 category: "Electrical",             description: "Main vehicle wiring harness for electric HCV",                           quantity: 25,   unit: "PCS", supplier: "Motherson Group",        location: "Electronics Store",    minStock: 5,    price: 42000 },
+    // ── Swapping Station Components ───────────────────
+    { name: "Battery Swap Mechanism Assembly",             category: "Swapping Equipment",     description: "Automated battery swap mechanism for HCV swap stations",                 quantity: 8,    unit: "PCS", supplier: "EIM Internal",           location: "Station Store",        minStock: 2,    price: 450000},
+    { name: "Swap Station Power Cabinet 150kW",            category: "Swapping Equipment",     description: "150kW fast charging power cabinet for battery swap stations",            quantity: 6,    unit: "PCS", supplier: "ABB India",              location: "Station Store",        minStock: 1,    price: 285000},
+    { name: "CCS2 Charging Connector",                     category: "Charging Components",    description: "Combined charging system CCS2 connector for DC fast charging",           quantity: 50,   unit: "PCS", supplier: "Phoenix Contact India",  location: "Electronics Store",    minStock: 10,   price: 8500  },
+    // ── Consumables & Hardware ────────────────────────
+    { name: "Structural Steel Plate IS 2062 6mm",          category: "Structural Steel",       description: "IS 2062 Grade E250 6mm mild steel plate for mounting brackets",         quantity: 2000, unit: "KG",  supplier: "SAIL",                   location: "Raw Material Store",   minStock: 300,  price: 68   },
+    { name: "Aluminium Profile 40x40mm",                   category: "Structural Components",  description: "T-slot aluminium extrusion 40x40mm for battery module frames",           quantity: 500,  unit: "MTR", supplier: "Jindal Aluminium",       location: "Raw Material Store",   minStock: 100,  price: 285   },
+    { name: "Fastener Set M10 Grade 10.9",                 category: "Hardware",               description: "M10 high-strength bolt nut washer set Grade 10.9",                       quantity: 5000, unit: "SET", supplier: "Sundram Fasteners",      location: "Hardware Store",       minStock: 500,  price: 28   },
+    { name: "Thermal Adhesive Sealant",                    category: "Assembly Materials",     description: "High-temperature thermal adhesive for battery cell bonding",             quantity: 100,  unit: "KG",  supplier: "Henkel India",           location: "Battery Store",        minStock: 20,   price: 2800  },
+    { name: "Compressed Air Desiccant Filter",             category: "Safety Components",      description: "Desiccant breather filter for battery pack moisture protection",          quantity: 200,  unit: "PCS", supplier: "Parker Hannifin India",  location: "Battery Store",        minStock: 40,   price: 420   },
   ];
 
   for (const rm of rawMaterials) {
@@ -106,19 +89,17 @@ async function main() {
   console.log(`  ✓ ${rawMaterials.length} raw materials`);
 
   // ══════════════════════════════════════════════════════
-  // 3. FINISHED PRODUCTS — 10 NHEC machinery products
+  // 3. FINISHED PRODUCTS — EIM EV Products
   // ══════════════════════════════════════════════════════
   const finishedProducts = [
-    { name: "Sugar Storage Silo 50MT",          qty: 0, unit: "UNIT", category: "Sugar Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 850000,  status: "ACTIVE" },
-    { name: "Belt Conveyor Assembly 10m",        qty: 0, unit: "UNIT", category: "Sugar Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 320000,  status: "ACTIVE" },
-    { name: "Sugar Elevator Assembly",           qty: 0, unit: "UNIT", category: "Sugar Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 280000,  status: "ACTIVE" },
-    { name: "Sugar Cane Crusher Assembly",       qty: 0, unit: "UNIT", category: "Sugar Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 650000,  status: "ACTIVE" },
-    { name: "Chain Conveyor Assembly 15m",       qty: 0, unit: "UNIT", category: "Sugar Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 285000,  status: "ACTIVE" },
-    { name: "Milk Storage Tank 5000L",           qty: 0, unit: "UNIT", category: "Dairy Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 480000,  status: "ACTIVE" },
-    { name: "Dairy Milk Chilling Unit 2000L",    qty: 0, unit: "UNIT", category: "Dairy Machinery",  location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 380000,  status: "ACTIVE" },
-    { name: "Industrial Fire Tube Boiler 3TPH",  qty: 0, unit: "UNIT", category: "Boilers",          location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 2200000, status: "ACTIVE" },
-    { name: "Industrial Structural Frame",       qty: 2, unit: "UNIT", category: "Fabrication",      location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 95000,   status: "ACTIVE" },
-    { name: "MS Fabricated Bin 10MT",            qty: 1, unit: "UNIT", category: "Fabrication",      location: "Finished Goods Store", supplier: "NHEC Manufacturing", minStock: 1, price: 145000,  status: "ACTIVE" },
+    { name: "Li-ion Battery Pack 400kWh HCV",         qty: 5,  unit: "UNIT", category: "Battery Packs",         location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 2, price: 2800000, status: "ACTIVE" },
+    { name: "Li-ion Battery Pack 200kWh Tractor",     qty: 3,  unit: "UNIT", category: "Battery Packs",         location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 2, price: 1600000, status: "ACTIVE" },
+    { name: "Electric Heavy Commercial Vehicle 40T",  qty: 2,  unit: "UNIT", category: "Electric Vehicles",     location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 1, price: 8500000, status: "ACTIVE" },
+    { name: "Electric Tractor-Trailer 25T",           qty: 1,  unit: "UNIT", category: "Electric Vehicles",     location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 1, price: 6200000, status: "ACTIVE" },
+    { name: "Battery Swap Station Unit",              qty: 2,  unit: "UNIT", category: "Infrastructure",        location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 1, price: 3500000, status: "ACTIVE" },
+    { name: "EV DC Fast Charging Station 150kW",      qty: 3,  unit: "UNIT", category: "Infrastructure",        location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 1, price: 1200000, status: "ACTIVE" },
+    { name: "Battery Module Assembly 48V",            qty: 10, unit: "UNIT", category: "Battery Modules",       location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 3, price: 185000,  status: "ACTIVE" },
+    { name: "EV Service Spare Parts Kit",             qty: 20, unit: "KIT",  category: "Service & Spares",      location: "Finished Goods Store", supplier: "EIM Manufacturing", minStock: 5, price: 85000,   status: "ACTIVE" },
   ];
 
   for (const fp of finishedProducts) {
@@ -132,30 +113,24 @@ async function main() {
   console.log(`  ✓ ${finishedProducts.length} finished products`);
 
   // ══════════════════════════════════════════════════════
-  // 4. CLIENTS — 21 NHEC industry clients
+  // 4. CLIENTS — EIM fleet operators & partners
   // ══════════════════════════════════════════════════════
   const clients = [
-    { clientName: "KCP Sugar & Industries Ltd",             companyName: "KCP Sugar & Industries Ltd",             email: "kcp.talegaon@kcpsugar.com",           phone: "9850112233", address: "Talegaon Dabhade, Pune" },
-    { clientName: "Bajaj Hindusthan Sugar Ltd",              companyName: "Bajaj Hindusthan Sugar Ltd",             email: "inventory@bajajhindusthan.com",        phone: "9823445566", address: "Loni, Ahmednagar" },
-    { clientName: "MSCSFF",                                  companyName: "Maharashtra State Cooperative Sugar Factories Federation", email: "procurement@mscsfed.com", phone: "9890123456", address: "Pune, Maharashtra" },
-    { clientName: "IDMC Limited",                            companyName: "IDMC Limited",                           email: "stores@idmclimited.com",               phone: "9712345678", address: "Anand, Gujarat" },
-    { clientName: "Dalmia Bharat Sugar Industries",          companyName: "Dalmia Bharat Sugar Industries Ltd",     email: "spares.pune@dalmiabharat.com",         phone: "9881122334", address: "Pune, Maharashtra" },
-    { clientName: "Triveni Engineering & Industries",        companyName: "Triveni Engineering & Industries Ltd",   email: "purchase@triveniengineering.com",      phone: "9456789012", address: "Muzaffarnagar, UP" },
-    { clientName: "Walchandnagar Industries Ltd",            companyName: "Walchandnagar Industries Ltd",           email: "procurement@walchandnagar.com",        phone: "9823567890", address: "Walchandnagar, Pune" },
-    { clientName: "Praj Industries Ltd",                     companyName: "Praj Industries Ltd",                    email: "materials@praj.net",                   phone: "9922334455", address: "Hadapsar, Pune" },
-    { clientName: "Vasantdada Sugar Institute",              companyName: "Vasantdada Sugar Institute",             email: "vsi.stores@vsisugar.com",              phone: "9988776655", address: "Manjari, Pune" },
-    { clientName: "Shree Renuka Sugars Ltd",                 companyName: "Shree Renuka Sugars Ltd",                email: "purchase@shreerenuka.com",             phone: "9823001122", address: "Belgaum, Karnataka" },
-    { clientName: "Godavari Biorefineries Ltd",              companyName: "Godavari Biorefineries Ltd",             email: "stores@godavaribio.com",               phone: "9890223344", address: "Sameerwadi, Bagalkot" },
-    { clientName: "Nira Bhima SSK",                          companyName: "Nira Bhima Sahakari Sakhar Karkhana",   email: "procurement@nirabima.com",             phone: "9823445677", address: "Nira, Purandar, Pune" },
-    { clientName: "Daund Sugar Ltd",                         companyName: "Daund Sugar Ltd",                        email: "materials@daundsugar.com",             phone: "9881556677", address: "Daund, Pune" },
-    { clientName: "Nandi Co-op Sugar Factory Ltd",           companyName: "Nandi Co-op Sugar Factory Ltd",          email: "stores@nandisugar.com",                phone: "9456112233", address: "Kopargaon, Ahmednagar" },
-    { clientName: "Chitale Dairy",                           companyName: "Chitale Bandhu Mithaiwale Pvt Ltd",      email: "engineering@chitaledairy.com",         phone: "9822334455", address: "Bhilawadi, Sangli" },
-    { clientName: "Dynamix Dairy Industries Ltd",            companyName: "Dynamix Dairy Industries Ltd",           email: "purchase@dynamixdairy.com",            phone: "9765443322", address: "Baramati, Pune" },
-    { clientName: "MRSSM",                                   companyName: "Maharashtra Rajya Sahakari Sakhar Mahasangh", email: "procurement@mrssm.com",          phone: "9890667788", address: "Pune, Maharashtra" },
-    { clientName: "Cement Corporation of India Ltd",         companyName: "Cement Corporation of India Ltd",        email: "purchase@cciindia.com",                phone: "9711223344", address: "New Delhi" },
-    { clientName: "Wind World India Ltd",                    companyName: "Wind World India Ltd",                   email: "spares@windworld.in",                  phone: "9823112233", address: "Pune, Maharashtra" },
-    { clientName: "MAHADISCOM",                              companyName: "Maharashtra State Electricity Distribution Co.", email: "materials@mahadiscom.in",       phone: "9820001122", address: "Mumbai, Maharashtra" },
-    { clientName: "Pune District Central Co-op Bank",        companyName: "PDCCB",                                  email: "admin@pdccb.com",                      phone: "9823778899", address: "Shivajinagar, Pune" },
+    { clientName: "JNPA (Jawaharlal Nehru Port Authority)",   companyName: "JNPA",                                  email: "fleet@jnport.gov.in",             phone: "9022334455", address: "Nhava Sheva, Navi Mumbai, Maharashtra" },
+    { clientName: "Sorigin Green Mobility Pvt Ltd",           companyName: "Sorigin Green Mobility Pvt Ltd",        email: "procurement@soriginmobility.com", phone: "9867112233", address: "Mumbai, Maharashtra" },
+    { clientName: "Oil Field Warehouse & Services (OWS)",     companyName: "OWS",                                   email: "fleet@owsindia.com",              phone: "9820445566", address: "Mumbai, Maharashtra" },
+    { clientName: "Radiance Green Mobility",                  companyName: "Radiance Green Mobility Pvt Ltd",       email: "operations@radiancemobility.in",  phone: "9833778899", address: "Pune, Maharashtra" },
+    { clientName: "Mahindra Logistics Ltd",                   companyName: "Mahindra Logistics Ltd",                email: "fleet.ev@mahindralogistics.com",  phone: "9820001234", address: "Worli, Mumbai, Maharashtra" },
+    { clientName: "TCI Supply Chain Solutions",               companyName: "TCI Supply Chain Solutions Ltd",        email: "ev.fleet@tciscs.com",             phone: "9810556677", address: "Gurugram, Haryana" },
+    { clientName: "Delhivery Ltd",                            companyName: "Delhivery Ltd",                         email: "sustainability@delhivery.com",    phone: "9654332211", address: "Gurugram, Haryana" },
+    { clientName: "CONCOR (Container Corporation of India)",  companyName: "CONCOR",                                email: "ev.projects@concorindia.com",     phone: "9711445566", address: "New Delhi" },
+    { clientName: "Tata Motors Fleet Solutions",              companyName: "Tata Motors Ltd",                       email: "fleet.ev@tatamotors.com",         phone: "9820667788", address: "Pimpri-Chinchwad, Pune" },
+    { clientName: "JSW Logistics",                            companyName: "JSW Logistics Ltd",                     email: "fleet@jswlogistics.in",           phone: "9833990011", address: "Navi Mumbai, Maharashtra" },
+    { clientName: "Adani Logistics Ltd",                      companyName: "Adani Logistics Ltd",                   email: "ev.fleet@adanilogistics.com",     phone: "9879556677", address: "Ahmedabad, Gujarat" },
+    { clientName: "NTPC Limited",                             companyName: "NTPC Limited",                          email: "ev.procurement@ntpc.co.in",       phone: "9711223344", address: "New Delhi" },
+    { clientName: "Ravindra Energy Limited",                  companyName: "Ravindra Energy Limited",               email: "operations@ravindraenergy.com",   phone: "9823445566", address: "Belgaum, Karnataka" },
+    { clientName: "MSRTC (Maharashtra State Road Transport)",  companyName: "MSRTC",                                email: "ev.fleet@msrtc.gov.in",           phone: "9890112233", address: "Mumbai, Maharashtra" },
+    { clientName: "BEST (Brihanmumbai Electric Supply)",       companyName: "BEST Mumbai",                          email: "evbus@bestundertaking.com",       phone: "9820334455", address: "Mumbai, Maharashtra" },
   ];
 
   for (const c of clients) {
@@ -168,31 +143,104 @@ async function main() {
   console.log(`  ✓ ${clients.length} clients`);
 
   // ══════════════════════════════════════════════════════
-  // 5. BILL OF MATERIALS — 101 entries across 10 products
+  // 5. BILL OF MATERIALS — EIM products
   // ══════════════════════════════════════════════════════
   const getRMId = async (name) => { const r = await prisma.rawMaterial.findUnique({ where: { name } }); return r?.id || null; };
   const getFPId = async (name) => { const f = await prisma.finishedProduct.findUnique({ where: { name } }); return f?.id || null; };
 
   const boms = [
-    { product: "Sugar Storage Silo 50MT",        items: [["MS Plate IS 2062 E250 10mm",3000],["MS Structural Channel ISMC150",500],["MS Angle ISA 65x65x6",300],["MS Flat Bar 50x6mm",150],["Welding Electrode E7018 3.15mm",80],["MIG Welding Wire 1.2mm",20],["Industrial Paint Epoxy",60],["Industrial Primer Red Oxide",30],["Fastener Set M16x50",500],["Grinding Wheel 230mm",20]] },
-    { product: "Belt Conveyor Assembly 10m",      items: [["MS Structural Channel ISMC150",200],["MS Plate IS 2062 E250 10mm",150],["Conveyor Belt 500mm",20],["Drive Pulley 500mm",2],["Gear Motor 1.5kW",1],["Bearing 6205-2RS",8],["Welding Electrode E7018 3.15mm",30],["Fastener Set M16x50",100],["Industrial Paint Epoxy",20],["Copper Cable 4sqmm",20]] },
-    { product: "Sugar Elevator Assembly",         items: [["MS Plate IS 2062 E250 10mm",800],["MS Structural Channel ISMC150",300],["MS Round Bar 40mm",100],["Industrial Motor 5HP 3Phase",1],["Bearing 6205-2RS",6],["Welding Electrode E7018 3.15mm",30],["Fastener Set M16x50",200],["Industrial Paint Epoxy",25],["V-Belt A-Section",4]] },
-    { product: "Sugar Cane Crusher Assembly",     items: [["MS Plate IS 2062 E250 10mm",1200],["MS Round Bar 40mm",400],["MS I-Beam ISMB 200",500],["Bearing 6205-2RS",12],["Bearing 6305-2RS",8],["Gear Motor 1.5kW",2],["Industrial Motor 5HP 3Phase",1],["Welding Electrode E7018 3.15mm",60],["Fastener Set M16x50",400],["V-Belt A-Section",6],["Shaft Coupling Flexible",2],["Industrial Paint Epoxy",40]] },
-    { product: "Chain Conveyor Assembly 15m",     items: [["MS Structural Channel ISMC150",350],["MS Plate IS 2062 E250 10mm",300],["MS Angle ISA 65x65x6",150],["Bearing 6205-2RS",10],["Gear Motor 1.5kW",1],["Drive Pulley 500mm",2],["Welding Electrode E7018 3.15mm",40],["Fastener Set M16x50",150],["Industrial Paint Epoxy",30],["Copper Cable 4sqmm",20],["Contactor 25A",2]] },
-    { product: "Milk Storage Tank 5000L",         items: [["SS Sheet SS304 2mm",400],["SS316L Plate 3mm",100],["SS304 Round Bar 50mm",50],["Sanitary Valve 2inch",4],["Temperature Sensor PT100",2],["MIG Welding Wire 1.2mm",20],["Argon Gas Cylinder",3],["PTFE Thread Seal Tape",20],["Fastener Set M16x50",100]] },
-    { product: "Dairy Milk Chilling Unit 2000L",  items: [["SS Sheet SS304 2mm",300],["SS316L Plate 3mm",80],["SS304 Round Bar 50mm",50],["Sanitary Valve 2inch",6],["Temperature Sensor PT100",4],["MIG Welding Wire 1.2mm",15],["Argon Gas Cylinder",4],["Industrial Motor 5HP 3Phase",1],["Mechanical Seal 25mm",2],["Copper Cable 4sqmm",30],["PTFE Thread Seal Tape",20],["Fastener Set M16x50",100]] },
-    { product: "Industrial Fire Tube Boiler 3TPH",items: [["MS Plate IS 2062 E250 10mm",2500],["MS Pipe 4 inch Sch 40",150],["MS Round Bar 40mm",200],["MS Structural Channel ISMC150",400],["Welding Electrode E7018 3.15mm",120],["MIG Welding Wire 1.2mm",40],["Argon Gas Cylinder",5],["Industrial Paint Epoxy",80],["Industrial Primer Red Oxide",40],["Fastener Set M16x50",300],["Industrial Motor 5HP 3Phase",1],["Copper Cable 4sqmm",50],["MCB 32A Single Pole",4]] },
-    { product: "Industrial Structural Frame",     items: [["MS Plate IS 2062 E250 10mm",500],["MS Angle ISA 65x65x6",200],["MS Round Bar 40mm",100],["MS Flat Bar 50x6mm",100],["Welding Electrode E6013 3.15mm",20],["Industrial Primer Red Oxide",20],["Industrial Paint Epoxy",25],["Fastener Set M16x50",100]] },
-    { product: "MS Fabricated Bin 10MT",          items: [["MS Plate IS 2062 E250 10mm",800],["MS Structural Channel ISMC150",200],["MS Angle ISA 65x65x6",100],["Welding Electrode E6013 3.15mm",30],["Industrial Primer Red Oxide",20],["Industrial Paint Epoxy",25],["Fastener Set M16x50",100]] },
+    {
+      product: "Li-ion Battery Pack 400kWh HCV",
+      items: [
+        ["Lithium Iron Phosphate Cell (LFP) 3.2V 100Ah",   1250],
+        ["Battery Management System (BMS) 72V",              2],
+        ["Battery Module Housing Aluminium",                 50],
+        ["Battery Pack Enclosure Steel",                      1],
+        ["High Voltage Connector 500V",                      12],
+        ["Battery Cable 50sqmm High Voltage",                80],
+        ["Cell Interconnect Busbar Copper",                 625],
+        ["Thermal Management Pad",                          1250],
+        ["Thermal Adhesive Sealant",                         15],
+        ["Fastener Set M10 Grade 10.9",                    200],
+        ["Compressed Air Desiccant Filter",                   4],
+      ],
+    },
+    {
+      product: "Li-ion Battery Pack 200kWh Tractor",
+      items: [
+        ["Lithium Iron Phosphate Cell (LFP) 3.2V 100Ah",   625],
+        ["Battery Management System (BMS) 48V",               1],
+        ["Battery Module Housing Aluminium",                  25],
+        ["Battery Pack Enclosure Steel",                       1],
+        ["High Voltage Connector 500V",                        8],
+        ["Battery Cable 50sqmm High Voltage",                 50],
+        ["Cell Interconnect Busbar Copper",                  312],
+        ["Thermal Management Pad",                            625],
+        ["Thermal Adhesive Sealant",                            8],
+        ["Fastener Set M10 Grade 10.9",                      120],
+      ],
+    },
+    {
+      product: "Electric Heavy Commercial Vehicle 40T",
+      items: [
+        ["Li-ion Battery Pack 400kWh HCV",                    1],
+        ["PMSM Electric Motor 150kW",                          1],
+        ["Motor Controller 150kW IGBT",                        1],
+        ["DC-DC Converter 600V to 24V",                        1],
+        ["On-Board Charger (OBC) 22kW",                        1],
+        ["Vehicle Control Unit (VCU)",                         1],
+        ["Chassis Frame Assembly HCV",                         1],
+        ["Front Axle Assembly",                                1],
+        ["Rear Axle Assembly",                                 2],
+        ["Air Brake System Assembly",                          1],
+        ["Wiring Harness Main Vehicle",                        1],
+        ["Fastener Set M10 Grade 10.9",                      500],
+      ],
+    },
+    {
+      product: "Battery Module Assembly 48V",
+      items: [
+        ["Lithium Iron Phosphate Cell (LFP) 3.2V 100Ah",    30],
+        ["Battery Management System (BMS) 48V",               1],
+        ["Battery Module Housing Aluminium",                   1],
+        ["Cell Interconnect Busbar Copper",                   30],
+        ["Thermal Management Pad",                            30],
+        ["High Voltage Connector 500V",                        4],
+        ["Fastener Set M10 Grade 10.9",                       20],
+      ],
+    },
+    {
+      product: "Battery Swap Station Unit",
+      items: [
+        ["Battery Swap Mechanism Assembly",                    1],
+        ["Swap Station Power Cabinet 150kW",                   1],
+        ["Structural Steel Plate IS 2062 6mm",               800],
+        ["Aluminium Profile 40x40mm",                         50],
+        ["High Voltage Connector 500V",                        8],
+        ["Battery Cable 50sqmm High Voltage",                 30],
+        ["Fastener Set M10 Grade 10.9",                      200],
+      ],
+    },
+    {
+      product: "EV DC Fast Charging Station 150kW",
+      items: [
+        ["Swap Station Power Cabinet 150kW",                   1],
+        ["CCS2 Charging Connector",                            4],
+        ["Battery Cable 50sqmm High Voltage",                 20],
+        ["Structural Steel Plate IS 2062 6mm",               300],
+        ["Aluminium Profile 40x40mm",                         20],
+        ["Fastener Set M10 Grade 10.9",                      100],
+      ],
+    },
   ];
 
   let bomCount = 0;
   for (const def of boms) {
     const fpId = await getFPId(def.product);
-    if (!fpId) continue;
+    if (!fpId) { console.warn(`  ⚠ FP not found: ${def.product}`); continue; }
     for (const [rmName, qty] of def.items) {
       const rmId = await getRMId(rmName);
-      if (!rmId) continue;
+      if (!rmId) { console.warn(`  ⚠ RM not found: ${rmName}`); continue; }
       await prisma.billOfMaterials.upsert({
         where:  { finishedProductId_rawMaterialId: { finishedProductId: fpId, rawMaterialId: rmId } },
         update: { quantityRequired: qty },
@@ -200,13 +248,11 @@ async function main() {
       });
       bomCount++;
     }
+    console.log(`  ✓ BOM: ${def.product}`);
   }
-  console.log(`  ✓ ${bomCount} BOM entries`);
+  console.log(`  ✓ ${bomCount} BOM entries total`);
 
-  // ══════════════════════════════════════════════════════
-  // DONE
-  // ══════════════════════════════════════════════════════
-  console.log("\n✅ NHEC IMS seed complete.\n");
+  console.log("\n✅ EIM IMS seed complete.\n");
   console.log("┌──────────────┬──────────────────┬────────────┐");
   console.log("│ Username     │ Password         │ Role       │");
   console.log("├──────────────┼──────────────────┼────────────┤");

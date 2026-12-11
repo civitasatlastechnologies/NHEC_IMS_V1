@@ -194,7 +194,7 @@ Generate a structured response with these exact sections:
 5. **Risk Assessment** (velocity-based risks over next 30 days)
 6. **Strategic Recommendation** (1 paragraph — longer-term inventory strategy)
 
-Keep the tone professional, direct, and actionable. Use ₹ for currency. Mention National Heavy Engineering Cooperative Limited (NHEC) where appropriate.`;
+Keep the tone professional, direct, and actionable. Use ₹ for currency. Mention EIM (Energy in Motion Limited) where appropriate.`;
 
   try {
     const completion = await groq.chat.completions.create({
@@ -269,19 +269,19 @@ router.post("/chat", requireAuth, async (req, res, next) => {
       `  • ${t.createdAt.toISOString().slice(0,16)} | ${t.transactionType} | ${t.itemType} | ${t.itemName} | Qty: ${t.quantity} | By: ${t.performedBy}${t.note ? " | Note: " + t.note : ""}`
     ).join("\n");
 
-    const systemPrompt = `You are Civi AI, the dedicated AI inventory assistant for National Heavy Engineering Cooperative Limited (NHEC), Talegaon Dabhade, Pune, Maharashtra. You are built and powered by Civitas Atlas Technologies Pvt. Ltd., Pune.
+    const systemPrompt = `You are Civi AI, the dedicated AI inventory assistant for Energy in Motion Limited (EIM), Talegaon, Pune, Maharashtra — India's leading integrated heavy electric mobility ecosystem company. You are built and powered by Civitas Atlas Technologies Pvt. Ltd., Pune.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-ABOUT NHEC
+ABOUT EIM
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-- Full name: National Heavy Engineering Cooperative Limited
-- Short name: NHEC
-- Type: Government Cooperative Company
-- Location: Talegaon Dabhade, Pune, Maharashtra, India
-- Established: 1974
-- Products: Sugar processing machinery, dairy equipment (milk tanks, processing), belt conveyors, sugar elevators, storage silos (50MT+), boilers, industrial fabrication, structural steel assemblies, cement/wind energy plant components, agricultural machinery
-- Revival partner: IDMC Limited (Letter of Intent announced November 2026)
-- Key clients: Sugar cooperatives, dairy plants, cement companies across Maharashtra and India
+- Full name: Energy in Motion Limited
+- Short name: EIM
+- Type: Associate company of Ravindra Energy Limited (listed)
+- Location: Village Ambi, Talegaon, Pune, Maharashtra, India
+- Business: Integrated heavy electric mobility ecosystem — manufactures electric heavy commercial vehicles (trucks, tractor-trailers, dumpers), lithium-ion battery packs, operates battery swapping stations and charging infrastructure
+- Key operations: 150+ electric trucks at JNPA (Jawaharlal Nehru Port), Mumbai-Pune corridor deployment, 500 e-HCV deal with Sorigin Green Mobility
+- Products: Electric HCVs, Li-ion battery packs, BMS, motor controllers, charging units, battery swapping stations
+- Inaugurated: October 2026, Talegaon EV Complex
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 LIVE INVENTORY — ALL RAW MATERIALS (${intel.rawMaterials.length} items as of ${intel.now.toLocaleString("en-IN")})

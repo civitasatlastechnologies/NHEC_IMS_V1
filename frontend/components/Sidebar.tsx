@@ -96,7 +96,7 @@ function Sidebar({ open, collapsed, onClose }: SidebarProps) {
         {/* Bottom version tag */}
         <div className="sidebar-title absolute bottom-4 left-0 right-0 px-4 transition-opacity duration-300">
           <p className="text-[10px] text-gray-400 dark:text-gray-600 text-center truncate">
-            NHEC IMS v1.0
+            EIM IMS v1.0
           </p>
         </div>
       </aside>
@@ -133,7 +133,7 @@ const NavItem = memo(function NavItem({ item, pathname, onClose, collapsed }: {
           <Icon
             size={18}
             className={`nav-icon shrink-0 mr-2.5 ${
-              active ? "text-purple-600 dark:text-purple-400" : ""
+              active ? "text-teal-600 dark:text-teal-400" : ""
             }`}
           />
         )}
@@ -141,8 +141,8 @@ const NavItem = memo(function NavItem({ item, pathname, onClose, collapsed }: {
           {label}
           {isAI && (
             <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full
-                             bg-purple-100 text-purple-600
-                             dark:bg-purple-900/40 dark:text-purple-400
+                             bg-teal-100 text-teal-600
+                             dark:bg-teal-900/40 dark:text-teal-400
                              uppercase tracking-wide">
               AI
             </span>

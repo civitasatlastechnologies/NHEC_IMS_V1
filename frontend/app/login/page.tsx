@@ -46,14 +46,14 @@ function LoginForm() {
 
   return (
     <main className="min-h-screen flex items-center justify-center p-4"
-      style={{ background: "linear-gradient(135deg, #3b0764 0%, #6d28d9 50%, #7c3aed 100%)" }}
+      style={{ background: "linear-gradient(135deg, #0d2b2b 0%, #0d9488 50%, #14b8a6 100%)" }}
     >
       {/* Decorative blobs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden>
         <div className="absolute -top-40 -left-40 w-96 h-96 rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #a78bfa, transparent)" }} />
+          style={{ background: "radial-gradient(circle, #5eead4, transparent)" }} />
         <div className="absolute -bottom-40 -right-40 w-96 h-96 rounded-full opacity-20"
-          style={{ background: "radial-gradient(circle, #c4b5fd, transparent)" }} />
+          style={{ background: "radial-gradient(circle, #0d9488, transparent)" }} />
       </div>
 
       <div className="relative w-full max-w-sm">
@@ -62,20 +62,20 @@ function LoginForm() {
 
           {/* Logo + branding */}
           <div className="flex flex-col items-center gap-3 pb-2">
-            <div className="w-20 h-20 rounded-2xl overflow-hidden shadow-lg ring-4 ring-purple-100 dark:ring-purple-900">
+            <div className="w-24 h-16 rounded-xl overflow-hidden shadow-lg ring-2 ring-teal-200 dark:ring-teal-800">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nhec-logo.jpg"
-                alt="NHEC — National Heavy Engineering Cooperative Limited"
-                className="w-full h-full object-contain bg-white p-1"
+                src="/eim-logo.svg"
+                alt="EIM — Energy in Motion Limited"
+                className="w-full h-full object-cover bg-[#0d2b2b]"
               />
             </div>
             <div className="text-center">
               <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">
-                NHEC IMS
+                EIM IMS
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                Sign in to your workspace
+                Energy in Motion — Smart Inventory System
               </p>
             </div>
           </div>
@@ -155,8 +155,8 @@ function LoginForm() {
               className="w-full mt-2 flex items-center justify-center gap-2 py-3 px-6
                          rounded-xl font-bold text-sm text-white transition-all
                          disabled:opacity-60 disabled:cursor-not-allowed
-                         active:scale-[0.98] shadow-lg shadow-purple-500/30"
-              style={{ background: loading ? "#c4b5fd" : "linear-gradient(90deg, #6d28d9, #7c3aed)" }}
+                         active:scale-[0.98] shadow-lg shadow-teal-500/30"
+              style={{ background: loading ? "#5eead4" : "linear-gradient(90deg, #0d2b2b, #0d9488)" }}
             >
               {loading ? (
                 <>

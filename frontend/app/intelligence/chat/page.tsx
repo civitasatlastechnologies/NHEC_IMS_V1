@@ -14,13 +14,13 @@ interface Message {
 }
 
 const STARTERS = [
-  "Which sugar machinery products can NHEC manufacture right now?",
-  "What structural steel materials need urgent restocking?",
-  "Give me this week's welding consumables replenishment plan",
-  "Which raw materials have the highest consumption rate?",
-  "Summarize NHEC's current inventory health",
-  "What is the material requirement for Belt Conveyor Assembly?",
-  "Which items are critically low in the Raw Material Store?",
+  "What EV components are critically low in stock?",
+  "Can we assemble a Li-ion battery pack right now?",
+  "Which electric vehicle products are ready to manufacture?",
+  "Give me this week's component replenishment plan",
+  "What is the current stock of lithium cells?",
+  "Show me BOM requirements for the electric truck",
+  "Which items have the highest consumption rate?",
 ];
 
 function TypingIndicator() {
@@ -42,7 +42,7 @@ export default function CiviAIChatPage() {
   const [messages,  setMessages]  = useState<Message[]>([
     {
       role:      "assistant",
-      content:   "Hello! I'm **Civi AI**, the inventory assistant for **National Heavy Engineering Cooperative Limited (NHEC)**, Talegaon Dabhade, Pune.\n\nI'm powered by **Civitas Atlas Technologies Pvt. Ltd.** and connected to your live NHEC store data — raw materials, finished machinery, manufacture readiness, and replenishment needs.\n\nAsk me anything about NHEC's inventory, production, or procurement.",
+      content:   "Hello! I'm **Civi AI**, the inventory assistant for **Energy in Motion Limited (EIM)**, Talegaon, Pune — India's leading electric heavy commercial vehicle manufacturer.\n\nI'm powered by **Civitas Atlas Technologies Pvt. Ltd.** and connected to your live EIM inventory data — EV components, battery packs, finished vehicles, manufacture readiness, and replenishment needs.\n\nAsk me anything about EIM's inventory, production, or procurement.",
       timestamp: new Date(),
     },
   ]);

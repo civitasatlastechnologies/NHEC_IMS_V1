@@ -81,7 +81,7 @@ const Header = memo(function Header({
       <header
         className="rounded-2xl shadow-lg relative"
         style={{
-          background: "linear-gradient(90deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%)",
+          background: "linear-gradient(90deg, #0f172a 0%, #134e4a 50%, #0d9488 100%)",
           backdropFilter: "blur(12px)",
         }}
       >
@@ -107,15 +107,15 @@ const Header = memo(function Header({
                 }`} />
               </div>
             </button>
-            <div className="brand-logo" role="img" aria-label="NHECL Logo" />
+            <div className="brand-logo" role="img" aria-label="EIM Logo" />
           </div>
 
           {/* ── Centre: title ────────────────────────────── */}
           <div className="flex-1 min-w-0 text-center">
             <h1 className="text-white font-bold truncate text-sm md:text-base leading-tight tracking-tight">
-              National Heavy Engineering Coop Ltd
+              Energy in Motion Limited
             </h1>
-            <p className="text-white/55 text-[11px] hidden md:block">Inventory Management System · Talegaon Dabhade</p>
+            <p className="text-white/55 text-[11px] hidden md:block">EIM Smart Inventory & Manufacturing System · Talegaon, Pune</p>
           </div>
 
           {/* ── Right: theme + bell + user ───────────────── */}
@@ -196,7 +196,7 @@ const Header = memo(function Header({
                       {role && (
                         <span className="inline-block mt-1 text-[10px] font-semibold uppercase
                                          tracking-wider px-2 py-0.5 rounded-full
-                                         bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400">
+                                         bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-400">
                           {role}
                         </span>
                       )}

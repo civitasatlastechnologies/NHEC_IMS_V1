@@ -1,5 +1,5 @@
-# NHEC IMS — National Heavy Engineering Cooperative Limited
-### Inventory Management System · Version 1.0
+# EIM IMS — Energy in Motion Limited
+### Smart Inventory & Manufacturing Management System · Version 1.0
 
 **Developed by Civitas Atlas Technologies Pvt. Ltd., Pune, India**
 📧 civitasatlasco@gmail.com
@@ -8,50 +8,103 @@
 
 <div align="center">
 
-![NHEC Logo](frontend/public/nhec-logo.jpg)
+**Energy in Motion Limited (EIM)**
+Village Ambi, Talegaon, Pune, Maharashtra, India
 
-**National Heavy Engineering Cooperative Limited**
-Talegaon Dabhade, Pune, Maharashtra, India · Est. 1974
+*India's integrated heavy electric mobility ecosystem company — Electric HCVs, Li-ion Battery Packs, Battery Swapping Stations & EV Charging Infrastructure*
 
-*A Government Cooperative Company manufacturing Sugar Machinery, Dairy Equipment,
-Agricultural Machinery, Boilers, Belt Conveyors, Storage Silos & Industrial Fabrication*
+*Associate company of Ravindra Energy Limited*
 
 </div>
 
 ---
 
-## About NHEC
+## About EIM
 
-National Heavy Engineering Cooperative Limited (NHEC) is a government cooperative company established in 1974, located at Talegaon Dabhade, Pune. NHEC manufactures:
+Energy in Motion Limited is a next-generation electric mobility company inaugurated in October 2026 at Talegaon, Pune. EIM manufactures:
 
-- 🏭 **Sugar Processing Machinery** — Sugar silos, elevators, conveyors, weighing systems
-- 🥛 **Dairy Equipment** — Milk storage tanks, processing equipment, stainless steel vessels
-- 🌾 **Agricultural Machinery** — Industrial machinery for cooperative sugar factories
-- 🔥 **Boilers & Pressure Vessels** — Industrial boilers and fabricated pressure equipment
-- 🔩 **Structural Fabrication** — Heavy structural steel assemblies, plant machinery components
-- 💨 **Wind & Cement Plant Components** — Fabricated components for wind and cement industries
+- ⚡ **Electric Heavy Commercial Vehicles (HCV)** — Trucks, tractor-trailers, dumpers (40T GVW)
+- 🔋 **Li-ion Battery Packs** — LFP and NMC based packs 200kWh–400kWh
+- 🏭 **Battery Assembly & Testing** — Module assembly, BMS integration, QC
+- 🔄 **Battery Swapping Stations** — Automated HCV battery swap infrastructure
+- ⚡ **DC Fast Charging Stations** — 150kW CCS2 charging infrastructure
+- 🛠️ **After-Sales Service** — EV service, spare parts, field support
 
-**Revival Partner:** IDMC Limited (Letter of Intent — 2026)
+**Key deployments:** 150+ electric trucks at JNPA, Mumbai-Pune corridor · 500 e-HCV deal with Sorigin Green Mobility
 
 ---
 
-## About This System
+## Login Credentials
 
-The **NHEC IMS** is a full-stack web-based Inventory Management System built specifically for NHEC's manufacturing operations. It manages the complete lifecycle of materials from raw material receipt to finished product dispatch.
+| Username | Password | Role | Department |
+|----------|----------|------|------------|
+| `admin` | `Admin@EIM2025` | ADMIN | Administration |
+| `manager` | `Manager@EIM2025` | ADMIN | Management |
+| `store1` | `Store@EIM1001` | EDITOR | Stores |
+| `store2` | `Store@EIM1002` | EDITOR | Stores |
+| `prod1` | `Prod@EIM1001` | EDITOR | Production |
+| `prod2` | `Prod@EIM1002` | EDITOR | Production |
+| `quality1` | `QC@EIM1001` | EDITOR | Quality Control |
+| `quality2` | `QC@EIM1002` | EDITOR | Quality Control |
+| `procure1` | `PO@EIM1001` | EDITOR | Procurement |
+| `procure2` | `PO@EIM1002` | EDITOR | Procurement |
+| `service1` | `Svc@EIM1001` | EDITOR | Service |
+| `viewer1` | `View@EIM1001` | VIEWER | Management |
+| `viewer2` | `View@EIM1002` | VIEWER | Management |
 
-### Key Features
+---
 
-| Feature | Description |
-|---------|-------------|
-| 📦 **Raw Materials** | Track 38+ materials — structural steel, stainless steel, welding consumables, bearings, motors, electrical components |
-| 🏗️ **Finished Products** | Manage sugar silos, conveyors, dairy tanks, elevators, structural frames |
-| 📋 **Bill of Materials (BOM)** | Define component requirements per product, feasibility check |
-| 🔄 **Manufacture** | Atomic BOM deduction, produce runs, inward/outward stock movements |
-| 👥 **Clients** | Sugar cooperatives, dairy plants, engineering companies across Maharashtra |
-| 📊 **Dashboard** | Live stock value, low-stock alerts, manufacture readiness, cost analysis |
-| 🤖 **Civi AI** | AI-powered inventory intelligence — reorder alerts, replenishment planning, chat assistant |
-| 📄 **Reports** | CSV, Excel, PDF exports with full timestamp tracking |
-| 🔐 **Role-Based Access** | ADMIN, EDITOR, VIEWER roles with customisable permissions |
+## EIM Raw Materials (28 EV Components)
+
+| Category | Materials |
+|----------|-----------|
+| **Battery Cells** | LFP Cell 3.2V 100Ah Prismatic, NMC Cell 3.7V 50Ah Cylindrical |
+| **Battery Electronics** | BMS 48V 400A, BMS 72V 600A |
+| **Battery Enclosures** | Module Housing Aluminium, Pack Enclosure IP67 Steel |
+| **Battery Components** | HV Connectors 500V, HV Cable 50sqmm, Cell Busbars, Thermal Pads |
+| **Electric Motors** | PMSM Motor 150kW 3000RPM |
+| **Power Electronics** | IGBT Controller 150kW, DC-DC Converter, OBC 22kW, VCU |
+| **Chassis & Axles** | HCV Ladder Frame, Front Axle 40T, Rear Drive Axle 40T |
+| **Braking & Electrical** | Air Brake System, Main Wiring Harness EV |
+| **Swapping & Charging** | Swap Mechanism, 150kW Power Cabinet, CCS2 Connector |
+| **Structural & Hardware** | MS Plate IS2062, Aluminium Profile 40x40, M10 Gr10.9 Fasteners |
+
+---
+
+## EIM Finished Products (8 Products)
+
+| Product | Category | Price |
+|---------|----------|-------|
+| EIM Li-ion Battery Pack 400kWh HCV | Battery Packs | ₹28,00,000 |
+| EIM Li-ion Battery Pack 200kWh Tractor | Battery Packs | ₹16,00,000 |
+| EIM Battery Module 48V Assembly | Battery Modules | ₹1,85,000 |
+| EIM Electric HCV Truck 40T | Electric Vehicles | ₹85,00,000 |
+| EIM Electric Tractor-Trailer 25T | Electric Vehicles | ₹62,00,000 |
+| EIM Battery Swap Station Unit | Infrastructure | ₹35,00,000 |
+| EIM DC Fast Charging Station 150kW | Infrastructure | ₹12,00,000 |
+| EIM EV Service Spare Parts Kit | Service & Spares | ₹85,000 |
+
+---
+
+## EIM Clients (15)
+
+| Client | Sector |
+|--------|--------|
+| JNPA — Jawaharlal Nehru Port Authority | Port Logistics |
+| Sorigin Green Mobility Pvt Ltd | EV Fleet Operator |
+| Oil Field Warehouse & Services (OWS) | Logistics |
+| Radiance Green Mobility Pvt Ltd | EV Mobility |
+| Mahindra Logistics Ltd | Logistics |
+| TCI Supply Chain Solutions Ltd | Supply Chain |
+| Delhivery Ltd | Last Mile Delivery |
+| CONCOR — Container Corporation of India | Rail Logistics |
+| Tata Motors Fleet Solutions | Automotive |
+| JSW Logistics Ltd | Industrial Logistics |
+| Adani Logistics Ltd | Port & Logistics |
+| NTPC Limited | Power Utility |
+| Ravindra Energy Limited | Renewable Energy |
+| MSRTC | Public Transport |
+| BEST Undertaking Mumbai | Public Transport |
 
 ---
 
@@ -63,114 +116,28 @@ The **NHEC IMS** is a full-stack web-based Inventory Management System built spe
 | Backend | Node.js, Express.js |
 | Database | PostgreSQL 17 (local) / Neon (production) |
 | ORM | Prisma 5 |
-| AI Assistant | Groq SDK — Civi AI |
-| Deployment | Railway (backend) + Vercel (frontend) |
+| AI Assistant | Groq SDK — Civi AI (EIM-aware) |
 
 ---
 
-## Quick Start — Local Development
+## Quick Start
 
-### Prerequisites
-- Node.js 18+
-- PostgreSQL 17
-
-### 1. Database Setup
 ```bash
-# Run as postgres superuser
-psql -U postgres -h 127.0.0.1 -f backend/setup-local-db.sql
-```
-
-### 2. Backend
-```bash
+# Backend
 cd backend
 cp .env.example .env
 npm install
-npm run db:setup        # creates tables + seeds NHEC data
-npm run dev             # starts on http://localhost:4000
-```
+npm run db:setup     # creates tables + seeds EIM data
+npm run dev          # http://localhost:4000
 
-### 3. Frontend
-```bash
+# Frontend (new terminal)
 cd frontend
 cp .env.local.example .env.local
 npm install
-npm run dev             # starts on http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
 
-Open **http://localhost:3000**
-
----
-
-## Login Credentials
-
-| Username | Password | Role |
-|----------|----------|------|
-| `sandeep` | `Admin@NHEC2025` | ADMIN |
-| `rohan` | `Admin@NHEC2026` | ADMIN |
-| `akshay` | `Admin@NHEC2027` | ADMIN |
-| `emp1` | `Nhec@Emp1001` | EDITOR |
-| `emp2` | `Nhec@Emp1002` | EDITOR |
-| `emp3` | `Nhec@Emp1003` | EDITOR |
-| `emp4` | `Nhec@Emp1004` | EDITOR |
-| `emp5` | `Nhec@Emp1005` | EDITOR |
-| `emp6` | `Nhec@Emp1006` | EDITOR |
-| `emp7` | `Nhec@Emp1007` | EDITOR |
-| `emp8` | `Nhec@Emp1008` | EDITOR |
-| `emp9` | `Nhec@Emp1009` | EDITOR |
-| `emp10` | `Nhec@Emp1010` | EDITOR |
-
----
-
-## NHEC Raw Materials (Sample)
-
-| Category | Materials |
-|----------|-----------|
-| Structural Steel | MS Plate IS 2062, MS Channel ISMC150, MS Angle, MS Round Bar, MS I-Beam, MS Flat Bar, MS Pipe |
-| Stainless Steel | SS Sheet SS304, SS316L Plate, SS304 Round Bar |
-| Mechanical Components | Bearings (SKF), Gear Motors (Elecon), Conveyor Belts (Fenner), Drive Pulleys, Couplings, V-Belts |
-| Electrical | Industrial Motors (Kirloskar), VFD (ABB), Copper Cable (Polycab), Contactors (Siemens) |
-| Welding Consumables | Electrodes E7018/E6013 (D&H), MIG Wire, Argon/CO2 Gas (Linde) |
-| Surface Finishing | Epoxy Paint, Red Oxide Primer (Berger) |
-
----
-
-## NHEC Finished Products
-
-| Product | Category | Price |
-|---------|----------|-------|
-| Sugar Storage Silo 50MT | Sugar Machinery | ₹8,50,000 |
-| Belt Conveyor Assembly 10m | Sugar Machinery | ₹3,20,000 |
-| Sugar Elevator Assembly | Sugar Machinery | ₹2,80,000 |
-| Milk Storage Tank 5000L | Dairy Machinery | ₹4,80,000 |
-| Industrial Structural Frame | Fabrication | ₹95,000 |
-
----
-
-## Key Clients
-
-| Client | Sector | Location |
-|--------|--------|----------|
-| KCP Sugar & Industries | Sugar | Talegaon Dabhade, Pune |
-| Bajaj Hindusthan Sugar | Sugar | Loni, Ahmednagar |
-| IDMC Limited | Engineering | Anand, Gujarat |
-| Praj Industries | Engineering | Hadapsar, Pune |
-| Walchandnagar Industries | Heavy Engineering | Walchandnagar, Pune |
-| Vasantdada Sugar Institute | Research | Manjari, Pune |
-| Triveni Engineering | Sugar | Muzaffarnagar, UP |
-
----
-
-## Civi AI — Inventory Intelligence
-
-Civi AI is the built-in AI assistant for NHEC's inventory operations:
-
-- 🔴 **Reorder Alerts** — CRITICAL / HIGH / MEDIUM urgency per material
-- 🏭 **Manufacture Readiness** — Can we produce X units right now?
-- 📦 **Replenishment Plan** — Suggested order quantities with estimated cost
-- 📈 **Velocity Analysis** — Days of stock remaining based on consumption
-- 💬 **AI Chat** — Ask anything about NHEC inventory in plain language
-
-> *"I'm Civi AI, the inventory assistant for National Heavy Engineering Cooperative Limited (NHEC), Talegaon Dabhade, Pune — powered by Civitas Atlas Technologies Pvt. Ltd."*
+Open **http://localhost:3000** → login with `admin` / `Admin@EIM2025`
 
 ---
 
@@ -178,42 +145,13 @@ Civi AI is the built-in AI assistant for NHEC's inventory operations:
 
 | File | Contents |
 |------|----------|
-| `DATABASE.md` | PostgreSQL 17 setup, Neon setup, schema reference |
-| `DEPLOYMENT.md` | Local dev + Railway + Vercel production deployment |
-| `FEATURES.md` | Complete feature reference — all 14 modules |
-| `backend/README.md` | API endpoints, scripts, environment variables |
-| `backend/prisma/README.md` | Full Prisma schema — all 8 models |
-| `frontend/README.md` | Pages, components, auth flow, permissions |
+| `DATABASE.md` | PostgreSQL setup, schema reference |
+| `DEPLOYMENT.md` | Local + Railway + Vercel deployment |
+| `FEATURES.md` | Complete feature reference |
+| `backend/README.md` | API endpoints, scripts |
+| `frontend/README.md` | Pages, components, auth flow |
 
 ---
 
-## Production Deployment
-
-| Service | Purpose | URL |
-|---------|---------|-----|
-| **Neon** | PostgreSQL database | console.neon.tech |
-| **Railway** | Express backend | railway.app |
-| **Vercel** | Next.js frontend | vercel.com |
-
-See **DEPLOYMENT.md** for complete step-by-step guide.
-
----
-
-## Ports
-
-| Service | Port |
-|---------|------|
-| Frontend (Next.js) | 3000 |
-| Backend (Express) | 4000 |
-| PostgreSQL | 5432 |
-| Prisma Studio | 5555 |
-
----
-
-<div align="center">
-
-**© 2026 Civitas Atlas Technologies Pvt. Ltd., Pune, India**
-
-*Developed for National Heavy Engineering Cooperative Limited, Talegaon Dabhade, Pune*
-
-</div>
+*© 2026 Civitas Atlas Technologies Pvt. Ltd., Pune, India*
+*Developed for Energy in Motion Limited, Talegaon, Pune*

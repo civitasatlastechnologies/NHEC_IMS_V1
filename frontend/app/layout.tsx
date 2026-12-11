@@ -4,12 +4,12 @@ import "./globals.css";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title:       "NHEC IMS — National Heavy Engineering",
-  description: "Inventory Management System — National Heavy Engineering Cooperative Limited, Talegaon Dabhade, Pune",
+  title:       "EIM IMS — Energy in Motion",
+  description: "Smart Inventory & Manufacturing Management System — Energy in Motion Limited, Talegaon, Pune",
   icons: {
-    icon:     [{ url: "/nhec-logo.jpg", type: "image/jpeg" }],
-    apple:    [{ url: "/nhec-logo.jpg", type: "image/jpeg" }],
-    shortcut:   "/nhec-logo.jpg",
+    icon:     [{ url: "/eim-logo.svg", type: "image/svg+xml" }],
+    apple:    [{ url: "/eim-logo.svg", type: "image/svg+xml" }],
+    shortcut:   "/eim-logo.svg",
   },
 };
 
