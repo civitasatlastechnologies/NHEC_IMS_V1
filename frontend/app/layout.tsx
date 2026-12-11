@@ -7,9 +7,9 @@ export const metadata: Metadata = {
   title:       "EIM IMS — Energy in Motion",
   description: "Smart Inventory & Manufacturing Management System — Energy in Motion Limited, Talegaon, Pune",
   icons: {
-    icon:     [{ url: "/eim-logo.svg", type: "image/svg+xml" }],
-    apple:    [{ url: "/eim-logo.svg", type: "image/svg+xml" }],
-    shortcut:   "/eim-logo.svg",
+    icon:     [{ url: "/eim-logo.png", type: "image/png" }],
+    apple:    [{ url: "/eim-logo.png", type: "image/png" }],
+    shortcut:   "/eim-logo.png",
   },
 };
 

@@ -222,9 +222,10 @@ export default function Footer() {
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/eim-logo.svg"
+            src="/eim-logo.png"
             alt="EIM Logo"
-            className="h-7 w-auto object-contain"
+            className="object-contain"
+            style={{height:"2rem", width:"auto", maxWidth:"7rem", background:"#0d9488", borderRadius:"5px", padding:"2px 6px"}}
           />
           <div className="leading-tight">
             <p className="text-sm font-bold text-gray-800 dark:text-gray-100 tracking-tight">

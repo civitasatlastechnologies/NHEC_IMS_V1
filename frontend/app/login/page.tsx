@@ -62,12 +62,12 @@ function LoginForm() {
 
           {/* Logo + branding */}
           <div className="flex flex-col items-center gap-3 pb-2">
-            <div className="w-24 h-16 rounded-xl overflow-hidden shadow-lg ring-2 ring-teal-200 dark:ring-teal-800">
+            <div className="overflow-hidden shadow-lg" style={{width:"11rem", height:"4.5rem", borderRadius:"8px", background:"#0d9488"}}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/eim-logo.svg"
+                src="/eim-logo.png"
                 alt="EIM — Energy in Motion Limited"
-                className="w-full h-full object-cover bg-[#0d2b2b]"
+                className="w-full h-full object-contain p-2"
               />
             </div>
             <div className="text-center">
